@@ -40,7 +40,7 @@ export const inspectionPhotos = {
     alt: "Black Volkswagen Polo on ramps with the bonnet up and a Pro Vehicle Inspections plate, mid inspection",
     position: "85% center",
   },
-  // Sent by Henry on 30 November 2026 for the reviews carousel. Cropped to the car, signs and phone numbers cut out,
+  // Sent by Henry on 30 November 2026 for the reviews window. Cropped to the car, signs and phone numbers cut out,
   // plates on other cars and dealer price stickers blurred, location data stripped.
   hyundaiTucson: {
     src: "/images/reviews/hyundai-tucson.webp",
