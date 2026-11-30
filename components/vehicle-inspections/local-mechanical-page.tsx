@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ReviewsSlider } from "@/components/reviews-slider"
 import { AreaMap } from "@/components/vehicle-inspections/area-map"
 import { MECHANICAL_DEALER_JOBS, MECHANICAL_JOBS } from "@/components/vehicle-inspections/sections/pricing"
+import { Reviews } from "@/components/vehicle-inspections/sections/reviews"
 import { SITE } from "@/components/vehicle-inspections/sections/site"
 import { areaPath, areas, type Area } from "@/lib/areas"
 import { inPlace, MECHANICAL_AREAS_UPDATED, mechanicalAreaH1, mechanicalAreaPath } from "@/lib/areas/mechanical"
@@ -336,6 +337,16 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The customer reviews, with a vehicle photo beside each, above the questions (Henry, 30 November 2026: on every
+          localised page). Same window as on the home page. */}
+      <section className="border-t bg-white py-10 sm:py-14">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl">
+            <Reviews placement="page" />
           </div>
         </div>
       </section>

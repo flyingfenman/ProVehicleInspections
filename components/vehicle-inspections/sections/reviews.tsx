@@ -9,12 +9,18 @@ import { FullReviewButton } from "@/components/full-review-button"
 // "What our customers say about us": every real review, each with a vehicle photo beside it, in a window that shows
 // two and a half cards at a time. The half card is the hint: scroll down inside the window (wheel, trackpad, finger
 // or the arrow keys) to read them all. Nothing moves by itself. The words and photos are in lib/reviews.ts.
-// It sits in two places and each is shown at its own screen size (the other is hidden with CSS, and its photos are
-// lazy, so a hidden copy downloads nothing): "hero" is the right-hand column of the hero on a laptop; "below-map" is
-// on a tablet and a phone (Henry, 30 November 2026), between the map of the areas and "What buyers ask us most",
-// full width (photo beside the words on a tablet, above the words on a phone, where the window is capped to a share
-// of the screen and shows less).
-export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-map" }) {
+// Where it sits (a copy that is not shown is hidden with CSS, and its photos are lazy, so it downloads nothing):
+// - "hero": the right-hand column of the home page hero, on a laptop. This is the only compact one (lg: classes).
+// - "below-map": the home page on a tablet and a phone (Henry, 30 November 2026), between the map of the areas and
+//   "What buyers ask us most", full width.
+// - "page": the area pages and the mechanical area pages (every localised page, Henry, 30 November 2026), full width
+//   at every screen size, above "Questions people ask me".
+// Full width is the photo beside the words on a tablet and a laptop, and above the words on a phone, where the window
+// is capped to a share of the screen and shows less.
+export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-map" | "page" }) {
+  const hero = placement === "hero"
+  // Classes that only the compact hero copy has: the other copies are full width at every size.
+  const lg = (classes: string) => (hero ? classes : "")
   const listRef = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
   const [atStart, setAtStart] = useState(true)
@@ -74,12 +80,12 @@ export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-ma
 
   return (
     <div
-      id={placement === "hero" ? "reviews" : "reviews-below-map"}
-      className={placement === "hero" ? "hidden scroll-mt-20 lg:block" : "scroll-mt-20 lg:hidden"}
+      id={placement === "below-map" ? "reviews-below-map" : "reviews"}
+      className={hero ? "hidden scroll-mt-20 lg:block" : placement === "below-map" ? "scroll-mt-20 lg:hidden" : "scroll-mt-20"}
     >
-      <h2 className="text-balance text-center text-3xl font-bold sm:text-4xl lg:text-left lg:text-2xl xl:text-3xl">What our customers say about us</h2>
+      <h2 className={`text-balance text-center text-3xl font-bold sm:text-4xl ${lg("lg:text-left lg:text-2xl xl:text-3xl")}`}>What our customers say about us</h2>
 
-      <div className="relative mx-auto mt-8 max-w-5xl sm:mt-10 lg:mt-5">
+      <div className={`relative mx-auto mt-8 max-w-5xl sm:mt-10 ${lg("lg:mt-5")}`}>
         <div
           ref={listRef}
           onScroll={onScroll}
@@ -87,31 +93,31 @@ export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-ma
           aria-label={`Customer reviews, ${count} in all: scroll down to read them`}
           tabIndex={0}
           style={height ? { height } : undefined}
-          className={`reviews-window flex h-[70svh] flex-col gap-4 overflow-y-auto overscroll-y-auto rounded-3xl pb-1 pl-1 pt-1 ${barWidth === 0 ? "pr-4" : "pr-1"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-5 lg:h-[680px] lg:gap-4 lg:rounded-2xl`}
+          className={`reviews-window flex h-[70svh] flex-col gap-4 overflow-y-auto overscroll-y-auto rounded-3xl pb-1 pl-1 pt-1 ${barWidth === 0 ? "pr-4" : "pr-1"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-5 ${lg("lg:h-[680px] lg:gap-4 lg:rounded-2xl")}`}
         >
           {reviews.map((review, i) => (
             <figure
               key={`${review.name}-${i}`}
-              className="grid shrink-0 grid-cols-1 overflow-hidden rounded-3xl border border-primary/15 bg-primary/5 shadow-md md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[160px_minmax(0,1fr)] lg:rounded-2xl xl:grid-cols-[200px_minmax(0,1fr)]"
+              className={`grid shrink-0 grid-cols-1 overflow-hidden rounded-3xl border border-primary/15 bg-primary/5 shadow-md md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${lg("lg:grid-cols-[160px_minmax(0,1fr)] lg:rounded-2xl xl:grid-cols-[200px_minmax(0,1fr)]")}`}
             >
-              <div className="relative aspect-[16/10] bg-primary/5 md:aspect-auto md:min-h-[280px] lg:min-h-[150px]">
+              <div className={`relative aspect-[16/10] bg-primary/5 md:aspect-auto md:min-h-[280px] ${lg("lg:min-h-[150px]")}`}>
                 <Image
                   src={review.photo.src}
                   alt={review.photo.alt}
                   fill
-                  sizes="(min-width: 1280px) 200px, (min-width: 1024px) 160px, (min-width: 768px) 40vw, 100vw"
+                  sizes={hero ? "(min-width: 1280px) 200px, (min-width: 1024px) 160px, 100vw" : "(min-width: 1024px) 360px, (min-width: 768px) 40vw, 100vw"}
                   className="object-cover"
                   style={{ objectPosition: review.photo.position ?? "center" }}
                 />
               </div>
-              <div className="flex min-w-0 flex-col justify-center p-4 sm:p-7 lg:p-3.5 xl:p-4">
-                <Quote className="h-8 w-8 text-primary lg:h-5 lg:w-5" aria-hidden="true" />
-                <blockquote className="mt-2 text-[15px] font-semibold leading-snug sm:mt-3 sm:text-lg sm:leading-relaxed lg:mt-1.5 lg:text-sm lg:leading-snug">
+              <div className={`flex min-w-0 flex-col justify-center p-4 sm:p-7 ${lg("lg:p-3.5 xl:p-4")}`}>
+                <Quote className={`h-8 w-8 text-primary ${lg("lg:h-5 lg:w-5")}`} aria-hidden="true" />
+                <blockquote className={`mt-2 text-[15px] font-semibold leading-snug sm:mt-3 sm:text-lg sm:leading-relaxed ${lg("lg:mt-1.5 lg:text-sm lg:leading-snug")}`}>
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
                 {review.full && <FullReviewButton name={review.name} paragraphs={review.full} />}
-                <figcaption className="mt-3 lg:mt-1.5">
-                  <p className="text-lg font-bold text-primary lg:text-base">{review.name}</p>
+                <figcaption className={`mt-3 ${lg("lg:mt-1.5")}`}>
+                  <p className={`text-lg font-bold text-primary ${lg("lg:text-base")}`}>{review.name}</p>
                 </figcaption>
               </div>
             </figure>
@@ -122,12 +128,12 @@ export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-ma
         <div
           aria-hidden="true"
           style={{ right: barWidth ?? 0 }}
-          className={`pointer-events-none absolute left-0 top-0 h-8 rounded-t-3xl bg-gradient-to-b from-white to-transparent transition-opacity duration-200 lg:rounded-t-2xl ${atStart ? "opacity-0" : "opacity-100"}`}
+          className={`pointer-events-none absolute left-0 top-0 h-8 rounded-t-3xl bg-gradient-to-b from-white to-transparent transition-opacity duration-200 ${lg("lg:rounded-t-2xl")} ${atStart ? "opacity-0" : "opacity-100"}`}
         />
         <div
           aria-hidden="true"
           style={{ right: barWidth ?? 0 }}
-          className={`pointer-events-none absolute bottom-0 left-0 h-14 rounded-b-3xl bg-gradient-to-t from-white to-transparent transition-opacity duration-200 lg:rounded-b-2xl ${atEnd ? "opacity-0" : "opacity-100"}`}
+          className={`pointer-events-none absolute bottom-0 left-0 h-14 rounded-b-3xl bg-gradient-to-t from-white to-transparent transition-opacity duration-200 ${lg("lg:rounded-b-2xl")} ${atEnd ? "opacity-0" : "opacity-100"}`}
         />
 
         {/* A phone has no scroll bar that stays on show (it fades away the moment you stop), so where the window has no
@@ -143,7 +149,7 @@ export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-ma
         )}
       </div>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary lg:justify-start">
+      <p className={`mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary ${lg("lg:justify-start")}`}>
         <ChevronsDown className="h-5 w-5" aria-hidden="true" />
         Scroll to read all {count} reviews
       </p>

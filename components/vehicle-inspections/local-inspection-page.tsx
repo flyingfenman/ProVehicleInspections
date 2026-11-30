@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ReviewsSlider } from "@/components/reviews-slider"
 import { AreaMap } from "@/components/vehicle-inspections/area-map"
+import { Reviews } from "@/components/vehicle-inspections/sections/reviews"
 import { WhatWeCheck } from "@/components/vehicle-inspections/sections/what-we-check"
 import { WhatsIncluded } from "@/components/vehicle-inspections/whats-included"
 import { areaPath, areas, type Area } from "@/lib/areas"
@@ -301,6 +302,16 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The customer reviews, with a vehicle photo beside each, above the questions (Henry, 30 November 2026: on every
+          localised page). Same window as on the home page. */}
+      <section className="border-t bg-white py-10 sm:py-14">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl">
+            <Reviews placement="page" />
           </div>
         </div>
       </section>
