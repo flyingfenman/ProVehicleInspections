@@ -3,7 +3,8 @@ import type { RealReport, ScanModule } from "./types"
 
 // Henry's Premium Inspection of a 2023 Range Rover Sport at a dealer in Essex, November 2026, from the finished report
 // in the lead tool. The customer's name, the registration, the private plate it carried, the VIN, the engine number,
-// the keeper and V5C dates and the history check reference are left out on purpose. Every photo from the report is
+// the keeper and V5C dates and the history check reference are left out on purpose. So is the retail valuation card:
+// reports no longer carry a valuation (30 Nov 2026), so the sample does not show one. Every photo from the report is
 // here (photo-NNN, numbered in the report's order) apart from the VIN plate and the service history printout, with all
 // number plates, the sat-nav screen and a bystander blurred. Henry's branded photo of the car stays the header photo.
 // The example previous advert uses previous-advert.webp, an advert photo Henry supplied, with the dealer's name
@@ -18,7 +19,7 @@ export const rangeRoverSportReport: RealReport = {
   path: "/sample-report",
   vehicle: "2023 Range Rover Sport Dynamic SE D300",
   intro:
-    "A real Premium Inspection we carried out at a dealer in Essex in November 2026. This is the customer's report in full, with their name, the registration and the VIN taken out.",
+    "A real Premium Inspection we carried out at a dealer in Essex in November 2026. This is the customer's report, with their name, the registration and the VIN taken out. Our reports cover the car's condition and history, and no longer include a valuation, so that figure is left out too.",
   inspected: "November 2026",
   packageName: "Premium Inspection",
   mileage: "31,864 miles",
@@ -352,10 +353,6 @@ export const rangeRoverSportReport: RealReport = {
             pill: "Pass",
           },
         ],
-      },
-      {
-        title: "Valuation at 31,864 miles",
-        rows: [{ label: "Retail valuation", value: "£56,206" }],
       },
     ],
     runningCosts: {
