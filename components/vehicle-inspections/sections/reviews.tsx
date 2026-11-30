@@ -16,6 +16,11 @@ export function Reviews() {
   const [height, setHeight] = useState<number | null>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
+  // How wide the window's real scroll bar is (null until measured): the soft edges stop short of it, and when it is 0
+  // (a phone, or a browser that hides its bars) the stand-in bar below is shown instead. The thumb of the stand-in
+  // bar is a share of the window.
+  const [barWidth, setBarWidth] = useState<number | null>(null)
+  const [thumb, setThumb] = useState({ top: 0, size: 100 })
   const count = reviews.length
 
   // Make the window exactly as tall as the first two cards, the gap between them and half of the third, whatever the
@@ -51,6 +56,13 @@ export function Reviews() {
     if (!list) return
     setAtStart(list.scrollTop <= 4)
     setAtEnd(list.scrollTop + list.clientHeight >= list.scrollHeight - 4)
+    setBarWidth(list.offsetWidth - list.clientWidth)
+    if (list.scrollHeight > 0) {
+      setThumb({
+        top: (list.scrollTop / list.scrollHeight) * 100,
+        size: Math.min(100, (list.clientHeight / list.scrollHeight) * 100),
+      })
+    }
   }, [])
 
   useEffect(onScroll, [onScroll, height])
@@ -67,7 +79,7 @@ export function Reviews() {
           aria-label={`Customer reviews, ${count} in all: scroll down to read them`}
           tabIndex={0}
           style={height ? { height } : undefined}
-          className="flex h-[70svh] flex-col gap-4 overflow-y-auto overscroll-y-auto rounded-3xl px-1 pb-1 pt-1 [scrollbar-color:var(--primary)_transparent] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-5 lg:h-[680px] lg:gap-4 lg:rounded-2xl"
+          className={`reviews-window flex h-[70svh] flex-col gap-4 overflow-y-auto overscroll-y-auto rounded-3xl pb-1 pl-1 pt-1 ${barWidth === 0 ? "pr-4" : "pr-1"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-5 lg:h-[680px] lg:gap-4 lg:rounded-2xl`}
         >
           {reviews.map((review, i) => (
             <figure
@@ -102,12 +114,26 @@ export function Reviews() {
         {/* Soft edges: the card that is cut off at the bottom fades out, which says there is more to scroll to. */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 h-8 rounded-t-3xl bg-gradient-to-b from-white to-transparent transition-opacity duration-200 lg:rounded-t-2xl ${atStart ? "opacity-0" : "opacity-100"}`}
+          style={{ right: barWidth ?? 0 }}
+          className={`pointer-events-none absolute left-0 top-0 h-8 rounded-t-3xl bg-gradient-to-b from-white to-transparent transition-opacity duration-200 lg:rounded-t-2xl ${atStart ? "opacity-0" : "opacity-100"}`}
         />
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-14 rounded-b-3xl bg-gradient-to-t from-white to-transparent transition-opacity duration-200 lg:rounded-b-2xl ${atEnd ? "opacity-0" : "opacity-100"}`}
+          style={{ right: barWidth ?? 0 }}
+          className={`pointer-events-none absolute bottom-0 left-0 h-14 rounded-b-3xl bg-gradient-to-t from-white to-transparent transition-opacity duration-200 lg:rounded-b-2xl ${atEnd ? "opacity-0" : "opacity-100"}`}
         />
+
+        {/* A phone has no scroll bar that stays on show (it fades away the moment you stop), so where the window has no
+            real one this stands in: a purple thumb on a light track that is always there and follows the scrolling.
+            Laptops and desktops use the real scroll bar of the window, styled in app/globals.css. */}
+        {barWidth === 0 && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-2 right-1 w-2 rounded-full bg-primary/15">
+            <div
+              className="absolute inset-x-0 rounded-full bg-primary"
+              style={{ top: `${thumb.top}%`, height: `${thumb.size}%` }}
+            />
+          </div>
+        )}
       </div>
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary lg:justify-start">

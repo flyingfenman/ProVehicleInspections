@@ -280,3 +280,37 @@
     animation: none;
   }
 }
+
+/* "What our customers say about us" (components/vehicle-inspections/sections/reviews.tsx): a window you scroll down to
+   read every review. Its scroll bar always stays on show, a purple thumb on a light purple track, like the one beside a
+   chat, instead of the thin one a Mac hides until you scroll. Chrome, Edge and Safari take the ::-webkit-scrollbar
+   rules; Firefox takes the standard ones. A touch screen ignores both (its bar fades away the moment you stop), so
+   the component draws a stand-in bar beside the window when the window has no real one. */
+@supports selector(::-webkit-scrollbar) {
+  .reviews-window::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  .reviews-window::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--primary) 14%, white);
+    border-radius: 9999px;
+  }
+
+  .reviews-window::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border: 3px solid color-mix(in oklab, var(--primary) 14%, white);
+    border-radius: 9999px;
+    min-height: 48px;
+  }
+
+  .reviews-window::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--primary) 85%, black);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .reviews-window {
+    scrollbar-width: auto;
+    scrollbar-color: var(--primary) color-mix(in oklab, var(--primary) 14%, white);
+  }
+}
