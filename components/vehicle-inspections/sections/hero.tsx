@@ -5,7 +5,7 @@ import { Reviews } from "./reviews"
 const IN_BOTH = ["We come to the car", "History check", "Full diagnostics", "Road test", "Video review", "Same-day report"]
 
 // The title, the prices, what both inspections include and the first Book Now, with what customers say
-// beside it on a laptop and straight after it on a phone or tablet. The heading says what people searched
+// beside it on a laptop (on a tablet and a phone the same reviews are lower down, under the map: app/page.tsx). The heading says what people searched
 // for (pre-purchase car inspection, independent): Google rated the landing
 // page below average on every PVI ad keyword while the heading was the "own money" line alone, so that
 // line now sits under the heading instead.
