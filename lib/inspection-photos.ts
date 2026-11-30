@@ -40,4 +40,61 @@ export const inspectionPhotos = {
     alt: "Black Volkswagen Polo on ramps with the bonnet up and a Pro Vehicle Inspections plate, mid inspection",
     position: "85% center",
   },
+  // Sent by Henry on 30 November 2026 for the reviews carousel. Cropped to the car, signs and phone numbers cut out,
+  // plates on other cars and dealer price stickers blurred, location data stripped.
+  hyundaiTucson: {
+    src: "/images/reviews/hyundai-tucson.webp",
+    car: "Hyundai Tucson",
+    alt: "Dark blue Hyundai Tucson on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "65% center",
+  },
+  lexusIs200: {
+    src: "/images/reviews/lexus-is200.webp",
+    car: "Lexus IS200",
+    alt: "Silver Lexus IS200 seen from behind on a ramp with a Pro Vehicle Inspections plate on the boot, before its inspection",
+    position: "35% center",
+  },
+  citroenC5Aircross: {
+    src: "/images/reviews/citroen-c5-aircross.webp",
+    car: "Citroën C5 Aircross",
+    alt: "Grey Citroën C5 Aircross on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "70% center",
+  },
+  miniJcw: {
+    src: "/images/reviews/mini-john-cooper-works.webp",
+    car: "Mini John Cooper Works",
+    alt: "Red Mini John Cooper Works on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "68% center",
+  },
+  mazdaCx5: {
+    src: "/images/reviews/mazda-cx-5.webp",
+    car: "Mazda CX-5",
+    alt: "Red Mazda CX-5 on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "60% center",
+  },
+  audiRs4: {
+    src: "/images/reviews/audi-rs4-avant.webp",
+    car: "Audi RS4 Avant",
+    alt: "Grey Audi RS4 Avant seen from the front with a Pro Vehicle Inspections plate on the bumper and ramps beside it",
+    position: "center",
+  },
+  vwTouran: {
+    src: "/images/reviews/vw-touran.webp",
+    car: "Volkswagen Touran",
+    alt: "Blue Volkswagen Touran with a roof box on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "65% center",
+  },
+  polestar2: {
+    src: "/images/reviews/polestar-2.webp",
+    car: "Polestar 2",
+    alt: "Black Polestar 2 on a ramp with a Pro Vehicle Inspections plate on the front, before its inspection",
+    position: "45% center",
+  },
+  // Dave's own car (his review), photographed at the dealer before its inspection.
+  discovery: {
+    src: "/images/testimonials/dave-land-rover-discovery.jpg",
+    car: "Land Rover Discovery",
+    alt: "72-plate Land Rover Discovery on ramps during its Premium inspection at a prestige car dealer in Wickford, Essex",
+    position: "center 60%",
+  },
 } satisfies Record<string, InspectionPhoto>
