@@ -1,155 +1,97 @@
 "use client"
 
 import Image from "next/image"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { ChevronsDown, Quote } from "lucide-react"
 import { reviews } from "@/lib/reviews"
 import { FullReviewButton } from "@/components/full-review-button"
 
-const AUTO_MS = 8000
-
-// "What our customers say about us": every real review, one card at a time with a vehicle photo beside it, in a
-// carousel that moves on by itself every 8 seconds. It stops while a mouse, a finger or the keyboard is on it, has
-// a pause button, can be swiped or scrolled sideways by hand, and stays still for anyone who has asked their
-// device for less motion. The words and the photos are in lib/reviews.ts. Rendered inside the hero: the right-hand
-// column on a laptop, full width under the hero on a phone or tablet (photo above the words on a phone, beside
-// them from a tablet up, with the next card peeking in on the right as a hint to swipe).
+// "What our customers say about us": every real review, each with a vehicle photo beside it, in a window that shows
+// two and a half cards at a time. The half card is the hint: scroll down inside the window (wheel, trackpad, finger
+// or the arrow keys) to read them all. Nothing moves by itself. The words and photos are in lib/reviews.ts.
+// Rendered inside the hero: the right-hand column on a laptop, full width under the hero on a tablet (photo beside
+// the words) and a phone (photo above the words, so the window is capped to a share of the screen and shows less).
 export function Reviews() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const frame = useRef(0)
-  const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const [held, setHeld] = useState(false)
-  const [inView, setInView] = useState(true)
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const listRef = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState<number | null>(null)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
   const count = reviews.length
 
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const update = () => setReduceMotion(query.matches)
-    update()
-    query.addEventListener("change", update)
-    return () => query.removeEventListener("change", update)
+  // Make the window exactly as tall as the first two cards, the gap between them and half of the third, whatever the
+  // card heights are at this screen width.
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const cards = Array.from(list.children).slice(0, 3) as HTMLElement[]
+    const measure = () => {
+      if (cards.length < 3) return
+      const style = getComputedStyle(list)
+      const gap = parseFloat(style.rowGap) || 0
+      const top = parseFloat(style.paddingTop) || 0
+      const wanted = top + cards[0].offsetHeight + cards[1].offsetHeight + cards[2].offsetHeight / 2 + gap * 2
+      // On a phone a card is as tall as the screen, so the window is capped to most of the screen and leaves room to
+      // scroll past it. On a laptop or tablet it is always the full two and a half cards.
+      const phone = !window.matchMedia("(min-width: 768px)").matches
+      const cap = phone ? window.innerHeight * 0.8 : Infinity
+      setHeight(Math.round(Math.min(wanted, cap)))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    cards.forEach((card) => observer.observe(card))
+    window.addEventListener("resize", measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", measure)
+    }
   }, [])
 
-  // Only move on by itself while the carousel is on screen.
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root || typeof IntersectionObserver === "undefined") return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 })
-    observer.observe(root)
-    return () => observer.disconnect()
+  const onScroll = useCallback(() => {
+    const list = listRef.current
+    if (!list) return
+    setAtStart(list.scrollTop <= 4)
+    setAtEnd(list.scrollTop + list.clientHeight >= list.scrollHeight - 4)
   }, [])
 
-  const goTo = useCallback(
-    (to: number, instant = false) => {
-      const track = trackRef.current
-      const slide = track?.children[to] as HTMLElement | undefined
-      if (!track || !slide) return
-      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
-      track.scrollTo({ left: slide.offsetLeft - pad, behavior: instant || reduceMotion ? "auto" : "smooth" })
-    },
-    [reduceMotion],
-  )
-
-  const step = useCallback(
-    (by: 1 | -1) => {
-      const to = (index + by + count) % count
-      goTo(to, Math.abs(to - index) > 1)
-    },
-    [count, goTo, index],
-  )
-
-  // Work out which card is showing from how far the strip has been scrolled, whether by a button, a swipe or the wheel.
-  const onScroll = () => {
-    if (frame.current) return
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0
-      const track = trackRef.current
-      if (!track) return
-      const slides = Array.from(track.children) as HTMLElement[]
-      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
-      let nearest = 0
-      let nearestGap = Infinity
-      slides.forEach((slide, i) => {
-        const gap = Math.abs(slide.offsetLeft - pad - track.scrollLeft)
-        if (gap < nearestGap) {
-          nearest = i
-          nearestGap = gap
-        }
-      })
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) nearest = slides.length - 1
-      setIndex(nearest)
-    })
-  }
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
-
-  // The timer starts again after every card, however it was reached, so each one gets its full 8 seconds.
-  useEffect(() => {
-    if (!playing || held || !inView || reduceMotion) return
-    const timer = window.setTimeout(() => goTo((index + 1) % count, index === count - 1), AUTO_MS)
-    return () => window.clearTimeout(timer)
-  }, [count, goTo, held, inView, index, playing, reduceMotion])
+  useEffect(onScroll, [onScroll, height])
 
   return (
     <div id="reviews" className="mt-12 scroll-mt-20 sm:mt-16 lg:mt-0">
       <h2 className="text-balance text-center text-3xl font-bold sm:text-4xl lg:text-left lg:text-2xl xl:text-3xl">What our customers say about us</h2>
 
-      <div
-        ref={rootRef}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Customer reviews"
-        className="mx-auto mt-8 max-w-5xl sm:mt-10 lg:mt-5"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
-        onTouchStart={() => setHeld(true)}
-        onTouchEnd={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false)
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") step(-1)
-          if (e.key === "ArrowRight") step(1)
-        }}
-      >
+      <div className="relative mx-auto mt-8 max-w-5xl sm:mt-10 lg:mt-5">
         <div
-          ref={trackRef}
+          ref={listRef}
           onScroll={onScroll}
-          aria-live={playing && !held && !reduceMotion ? "off" : "polite"}
-          className="relative -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-pl-1 px-1 pb-4 pt-1 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden"
+          role="region"
+          aria-label={`Customer reviews, ${count} in all: scroll down to read them`}
+          tabIndex={0}
+          style={height ? { height } : undefined}
+          className="flex h-[70svh] flex-col gap-4 overflow-y-auto overscroll-y-auto rounded-3xl px-1 pb-1 pt-1 [scrollbar-color:var(--primary)_transparent] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-5 lg:h-[680px] lg:gap-4 lg:rounded-2xl"
         >
           {reviews.map((review, i) => (
             <figure
               key={`${review.name}-${i}`}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
-              className="grid w-[88%] shrink-0 grid-cols-1 grid-rows-[auto_1fr] md:grid-rows-1 snap-start overflow-hidden rounded-3xl border border-primary/15 bg-primary/5 shadow-md md:w-[94%] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:w-full lg:grid-cols-[200px_minmax(0,1fr)] lg:rounded-2xl"
+              className="grid shrink-0 grid-cols-1 overflow-hidden rounded-3xl border border-primary/15 bg-primary/5 shadow-md md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[160px_minmax(0,1fr)] lg:rounded-2xl xl:grid-cols-[200px_minmax(0,1fr)]"
             >
-              <div className="relative aspect-[4/3] bg-white md:aspect-auto md:min-h-[300px] lg:min-h-[260px]">
+              <div className="relative aspect-[16/10] bg-primary/5 md:aspect-auto md:min-h-[280px] lg:min-h-[150px]">
                 <Image
                   src={review.photo.src}
                   alt={review.photo.alt}
                   fill
-                  priority={i === 0}
-                  sizes="(min-width: 768px) 40vw, 88vw"
+                  priority={i < 2}
+                  sizes="(min-width: 1280px) 200px, (min-width: 1024px) 160px, (min-width: 768px) 40vw, 100vw"
                   className="object-cover"
                   style={{ objectPosition: review.photo.position ?? "center" }}
                 />
               </div>
-              <div className="flex min-w-0 flex-col p-5 sm:p-7 lg:p-5">
-                <Quote className="h-8 w-8 text-primary lg:h-6 lg:w-6" aria-hidden="true" />
-                <div className="flex flex-1 flex-col justify-center">
-                  <blockquote className="mt-3 text-base font-semibold leading-relaxed sm:text-lg lg:mt-2 lg:text-[15px] lg:leading-snug xl:text-base">
-                    &ldquo;{review.quote}&rdquo;
-                  </blockquote>
-                  {review.full && <FullReviewButton name={review.name} paragraphs={review.full} />}
-                </div>
-                <figcaption className="pt-3 lg:pt-2">
+              <div className="flex min-w-0 flex-col justify-center p-4 sm:p-7 lg:p-3.5 xl:p-4">
+                <Quote className="h-8 w-8 text-primary lg:h-5 lg:w-5" aria-hidden="true" />
+                <blockquote className="mt-2 text-[15px] font-semibold leading-snug sm:mt-3 sm:text-lg sm:leading-relaxed lg:mt-1.5 lg:text-sm lg:leading-snug">
+                  &ldquo;{review.quote}&rdquo;
+                </blockquote>
+                {review.full && <FullReviewButton name={review.name} paragraphs={review.full} />}
+                <figcaption className="mt-3 lg:mt-1.5">
                   <p className="text-lg font-bold text-primary lg:text-base">{review.name}</p>
                 </figcaption>
               </div>
@@ -157,39 +99,21 @@ export function Reviews() {
           ))}
         </div>
 
-        <div className="mt-1 flex items-center justify-center gap-3 lg:justify-start">
-          <button
-            type="button"
-            onClick={() => step(-1)}
-            aria-label="Previous review"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-          </button>
-          <p className="min-w-[4.5rem] text-center text-sm font-semibold text-muted-foreground" aria-hidden="true">
-            {index + 1} of {count}
-          </p>
-          <button
-            type="button"
-            onClick={() => step(1)}
-            aria-label="Next review"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            <ChevronRight className="h-6 w-6" aria-hidden="true" />
-          </button>
-          {!reduceMotion && (
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause automatic scrolling" : "Start automatic scrolling"}
-              aria-pressed={!playing}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/30 bg-white text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5" aria-hidden="true" />}
-            </button>
-          )}
-        </div>
+        {/* Soft edges: the card that is cut off at the bottom fades out, which says there is more to scroll to. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-8 rounded-t-3xl bg-gradient-to-b from-white to-transparent transition-opacity duration-200 lg:rounded-t-2xl ${atStart ? "opacity-0" : "opacity-100"}`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-14 rounded-b-3xl bg-gradient-to-t from-white to-transparent transition-opacity duration-200 lg:rounded-b-2xl ${atEnd ? "opacity-0" : "opacity-100"}`}
+        />
       </div>
+
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary lg:justify-start">
+        <ChevronsDown className="h-5 w-5" aria-hidden="true" />
+        Scroll to read all {count} reviews
+      </p>
     </div>
   )
 }

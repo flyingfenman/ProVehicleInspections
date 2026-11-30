@@ -7,7 +7,7 @@ export type Review = {
   quote: string
   /** The whole review, word for word, one string per paragraph, when the quote above is cut. */
   full?: string[]
-  /** A vehicle photo shown beside the review in the carousel at the top of the home page. */
+  /** A vehicle photo shown beside the review in the scrolling window at the top of the home page. */
   photo: InspectionPhoto
 }
 
@@ -17,8 +17,8 @@ const fromTestimonial = (name: string, photo: InspectionPhoto): Review => {
   return { name: t.name, quote: t.quote, full: t.fullReview, photo }
 }
 
-// Every real customer review we have: the carousel at the top of the home page (a vehicle photo beside each
-// review) and the sliding reviews strip near the bottom of the pages both read this list, in this order. Never
+// Every real customer review we have: the scrolling window at the top of the home page (a vehicle photo beside
+// each review) and the sliding reviews strip near the bottom of the pages both read this list, in this order. Never
 // invent or reword one: add a new review here only when a customer has actually written it. Long reviews are cut
 // with an ellipsis so every card stays a similar size; the words that are shown are exactly the customer's, and
 // "Read the full review" opens the whole thing.
@@ -28,7 +28,7 @@ const fromTestimonial = (name: string, photo: InspectionPhoto): Review => {
 // Discovery). The rest have another of Henry's inspection photos until he says whose car is whose: change the
 // `photo` line and nothing else. Never put a caption naming the car on a review (Henry removed those).
 export const reviews: Review[] = [
-  // The order here is the order the cards come in: the strongest reviews first, then the rest.
+  // The order here is the order the cards run down the window: the strongest reviews first, then the rest.
   {
     // Jen's Range Rover Sport, Grays. Henry: "the nicest review I received".
     name: "Jen",
