@@ -9,9 +9,12 @@ import { FullReviewButton } from "@/components/full-review-button"
 // "What our customers say about us": every real review, each with a vehicle photo beside it, in a window that shows
 // two and a half cards at a time. The half card is the hint: scroll down inside the window (wheel, trackpad, finger
 // or the arrow keys) to read them all. Nothing moves by itself. The words and photos are in lib/reviews.ts.
-// Rendered inside the hero: the right-hand column on a laptop, full width under the hero on a tablet (photo beside
-// the words) and a phone (photo above the words, so the window is capped to a share of the screen and shows less).
-export function Reviews() {
+// It sits in two places and each is shown at its own screen size (the other is hidden with CSS, and its photos are
+// lazy, so a hidden copy downloads nothing): "hero" is the right-hand column of the hero on a laptop; "below-map" is
+// on a tablet and a phone (Henry, 30 November 2026), between the map of the areas and "What buyers ask us most",
+// full width (photo beside the words on a tablet, above the words on a phone, where the window is capped to a share
+// of the screen and shows less).
+export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-map" }) {
   const listRef = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
   const [atStart, setAtStart] = useState(true)
@@ -22,6 +25,20 @@ export function Reviews() {
   const [barWidth, setBarWidth] = useState<number | null>(null)
   const [thumb, setThumb] = useState({ top: 0, size: 100 })
   const count = reviews.length
+
+  const onScroll = useCallback(() => {
+    const list = listRef.current
+    if (!list) return
+    setAtStart(list.scrollTop <= 4)
+    setAtEnd(list.scrollTop + list.clientHeight >= list.scrollHeight - 4)
+    setBarWidth(list.offsetWidth - list.clientWidth)
+    if (list.scrollHeight > 0) {
+      setThumb({
+        top: (list.scrollTop / list.scrollHeight) * 100,
+        size: Math.min(100, (list.clientHeight / list.scrollHeight) * 100),
+      })
+    }
+  }, [])
 
   // Make the window exactly as tall as the first two cards, the gap between them and half of the third, whatever the
   // card heights are at this screen width.
@@ -40,6 +57,8 @@ export function Reviews() {
       const phone = !window.matchMedia("(min-width: 768px)").matches
       const cap = phone ? window.innerHeight * 0.8 : Infinity
       setHeight(Math.round(Math.min(wanted, cap)))
+      // A copy that was hidden has just been shown (the screen was turned or resized): read its scroll bar afresh.
+      onScroll()
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -49,26 +68,15 @@ export function Reviews() {
       observer.disconnect()
       window.removeEventListener("resize", measure)
     }
-  }, [])
-
-  const onScroll = useCallback(() => {
-    const list = listRef.current
-    if (!list) return
-    setAtStart(list.scrollTop <= 4)
-    setAtEnd(list.scrollTop + list.clientHeight >= list.scrollHeight - 4)
-    setBarWidth(list.offsetWidth - list.clientWidth)
-    if (list.scrollHeight > 0) {
-      setThumb({
-        top: (list.scrollTop / list.scrollHeight) * 100,
-        size: Math.min(100, (list.clientHeight / list.scrollHeight) * 100),
-      })
-    }
-  }, [])
+  }, [onScroll])
 
   useEffect(onScroll, [onScroll, height])
 
   return (
-    <div id="reviews" className="mt-12 scroll-mt-20 sm:mt-16 lg:mt-0">
+    <div
+      id={placement === "hero" ? "reviews" : "reviews-below-map"}
+      className={placement === "hero" ? "hidden scroll-mt-20 lg:block" : "scroll-mt-20 lg:hidden"}
+    >
       <h2 className="text-balance text-center text-3xl font-bold sm:text-4xl lg:text-left lg:text-2xl xl:text-3xl">What our customers say about us</h2>
 
       <div className="relative mx-auto mt-8 max-w-5xl sm:mt-10 lg:mt-5">
@@ -91,7 +99,6 @@ export function Reviews() {
                   src={review.photo.src}
                   alt={review.photo.alt}
                   fill
-                  priority={i < 2}
                   sizes="(min-width: 1280px) 200px, (min-width: 1024px) 160px, (min-width: 768px) 40vw, 100vw"
                   className="object-cover"
                   style={{ objectPosition: review.photo.position ?? "center" }}
