@@ -31,6 +31,8 @@ const nextConfig = {
       { source: '/index.html', destination: '/', permanent: true },
       // The real Range Rover report was first published here, then became the sample report itself (4 Nov 2026).
       { source: '/sample-report/range-rover-sport', destination: '/sample-report', permanent: true },
+      // The About me page was removed (1 Dec 2026). Anyone with the old link lands on the home page.
+      { source: '/about', destination: '/', permanent: true },
     ]
   },
 

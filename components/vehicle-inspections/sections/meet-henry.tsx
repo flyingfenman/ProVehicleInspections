@@ -1,5 +1,4 @@
-import Link from "next/link"
-import { Check, MessageCircle, User } from "lucide-react"
+import { Check, MessageCircle } from "lucide-react"
 import { SITE } from "./site"
 
 const POINTS = [
@@ -39,9 +38,6 @@ export function MeetHenry() {
             <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#25D366] px-6 lg:px-4 xl:px-6 text-lg font-bold text-white transition hover:bg-[#1da851]">
               <MessageCircle className="h-5 w-5" /> Message Henry
             </a>
-            <Link href="/about" className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-6 lg:px-4 xl:px-6 text-lg font-bold text-white transition hover:bg-primary/90">
-              <User className="h-5 w-5" /> About me
-            </Link>
           </div>
         </div>
 
