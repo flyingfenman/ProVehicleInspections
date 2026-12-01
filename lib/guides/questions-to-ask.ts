@@ -38,7 +38,7 @@ export const questionsToAsk: Guide = {
       type: "qa",
       question: "Which diagnostic tool do you use?",
       answer:
-        "An Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars such as Audi, Seat and Skoda. A basic code reader only talks to the engine. Ours scans every system it can reach, including the gearbox, ABS, airbags, steering and, on a hybrid or electric car, the high-voltage systems.",
+        "An Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars such as Audi, Seat and Skoda, and Autocom when a car needs it. A basic code reader only talks to the engine. Ours scan every system they can reach, including the gearbox, ABS, airbags, steering and, on a hybrid or electric car, the high-voltage systems.",
     },
     {
       type: "qa",

@@ -19,7 +19,7 @@ Each answered in full at https://www.provehicleinspections.com/guides/what-to-as
 - Who inspects the car: Henry, who owns the business. He holds a Level 3 Extended Diploma in Engineering and grew up in the motor trade.
 - Insurance: motor trade insurance, which covers the road test, along with public liability and professional indemnity insurance.
 - Independence: the buyer books and pays. Nothing is taken from the seller or the dealer and nothing is earned from the sale.
-- Diagnostic tool: an Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars. Every system the tool can reach is scanned, not only the engine, and the report lists each system and every fault code. Where the car reports it, the distance driven since the codes were last cleared is noted.
+- Diagnostic tool: an Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars and Autocom when a car needs it. Every system the tool can reach is scanned, not only the engine, and the report lists each system and every fault code. Where the car reports it, the distance driven since the codes were last cleared is noted.
 - Cold start and road test: the engine is started from cold where the seller has not run the car, and every inspection includes a road test where the seller allows it. The road test is longer in Premium.
 - Underside: checked in the Premium inspection, on ramps we bring with us. The Standard inspection has no underbody checks.
 - Paint depth: readings on suitable panels in the Premium inspection.

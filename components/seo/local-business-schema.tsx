@@ -1,3 +1,4 @@
+import { SITE } from "@/components/vehicle-inspections/sections/site"
 import { AREA_SERVED } from "@/lib/areas"
 import { SERVICE_AREA } from "@/lib/areas/service-area"
 
@@ -7,6 +8,8 @@ const localBusinessSchema = {
   "@id": "https://www.provehicleinspections.com/#business",
   name: "Pro Vehicle Inspections",
   url: "https://www.provehicleinspections.com",
+  // The same business on Google: its profile, where the reviews are.
+  sameAs: [SITE.googleReviews],
   logo: "https://www.provehicleinspections.com/images/pvi-logo-512.png",
   telephone: "+441992245660",
   image: "https://www.provehicleinspections.com/images/share-inspection.jpg",
