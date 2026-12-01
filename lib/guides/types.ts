@@ -8,6 +8,8 @@ export type GuideBlock =
   | { type: "ol"; items: string[] }
   | { type: "table"; caption?: string; head: string[]; rows: string[][] }
   | { type: "note"; text: string }
+  /** A question with its answer shown open beneath it. These also go into the page's FAQ markup. */
+  | { type: "qa"; question: string; answer: string }
 
 export type Guide = {
   slug: string

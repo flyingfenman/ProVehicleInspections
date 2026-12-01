@@ -9,11 +9,13 @@ import { writeOffs } from "./write-offs"
 import { hpiVsInspection } from "./hpi-vs-inspection"
 import { dealerVsPrivate } from "./dealer-vs-private"
 import { importedCars } from "./imported-cars"
+import { questionsToAsk } from "./questions-to-ask"
 
 export type { Guide, GuideBlock, GuideFaq } from "./types"
 
 // In the order they are listed on /guides.
 export const guides: Guide[] = [
+  questionsToAsk,
   inspectionCost,
   aaVsRac,
   worthIt,

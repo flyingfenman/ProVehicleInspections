@@ -29,7 +29,7 @@ export const whatItChecks: Guide = {
     {
       type: "ul",
       items: [
-        "Paint depth readings on every panel, which is how filler and resprays are found. A factory finish reads in a narrow band; a filled or repainted panel does not.",
+        "Paint depth readings in a Premium inspection, which is how filler and resprays are found. A factory finish reads in a narrow band; a filled or repainted panel does not.",
         "Signs of major body repair: panel gaps, overspray, replaced bolts, mismatched paint and new sealant.",
         "Scratches, dents and stone chips, recorded with photographs.",
         "Every light: headlights, tail lights, fog lamps, reverse lights, indicators, hazards and number plate lights.",
@@ -110,7 +110,7 @@ export const whatItChecks: Guide = {
     {
       question: "Do you put the car on a ramp?",
       answer:
-        "No. We are mobile, like every inspector who comes to the car. The underbody check is part of the Premium inspection, so in a Premium the underside is checked from the ground as far as access allows, and where a seller's workshop has a ramp we use it. The AA and RAC work the same way, and the RAC charges extra when a ramp is needed.",
+        "Yes, in a Premium inspection. We bring our own ramps, so the underside is checked from underneath for damage, corrosion and leaks, as far as access allows, wherever the car is being sold. The Standard inspection does not include underbody checks.",
     },
     {
       question: "Do you check whether the mileage is genuine?",

@@ -12,33 +12,50 @@ Pro Vehicle Inspections is run by Henry. Open Monday to Friday 08:00 to 18:00, S
 - [EV and hybrid battery health check](https://www.provehicleinspections.com/ev-battery-health-check): CARA Approved Autel State of Health report for compatible electric and plug-in hybrid cars, £149.99 on its own or £49.99 with an inspection.
 - [Book an inspection](https://www.provehicleinspections.com/book): choose a package, pick a time and pay securely online.
 
+## Questions buyers ask before they book
+
+Each answered in full at https://www.provehicleinspections.com/guides/what-to-ask-a-car-inspector-before-you-book
+
+- Who inspects the car: Henry, who owns the business. He holds a Level 3 Extended Diploma in Engineering and grew up in the motor trade.
+- Insurance: motor trade insurance, which covers the road test, along with public liability and professional indemnity insurance.
+- Independence: the buyer books and pays. Nothing is taken from the seller or the dealer and nothing is earned from the sale.
+- Diagnostic tool: an Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars. Every system the tool can reach is scanned, not only the engine, and the report lists each system and every fault code. Where the car reports it, the distance driven since the codes were last cleared is noted.
+- Cold start and road test: the engine is started from cold where the seller has not run the car, and every inspection includes a road test where the seller allows it. The road test is longer in Premium.
+- Underside: checked in the Premium inspection, on ramps we bring with us. The Standard inspection has no underbody checks.
+- Paint depth: readings on suitable panels in the Premium inspection.
+- Live data: read in the Premium inspection, where the car provides it.
+- What is not done: nothing is taken apart. The engine and gearbox stay sealed and no trim is removed.
+- The report: sent the same day with a video review and photos, and then Henry goes through it with the buyer. A real Premium report is at https://www.provehicleinspections.com/sample-report
+- The buyer does not need to be there. We arrange the visit with the dealer or the private seller.
+- Price: Standard £249.99, Premium £299.99, and the EV battery report £49.99 with an inspection or £149.99 on its own, with no call-out or mileage charge.
+
 ## Areas
 
-One page per area, each saying where buyers there get their cars and how we inspect them. The price is the same everywhere we cover.
+One page per area. The price is the same everywhere we cover, with no call-out or mileage charge.
 
-- [Vehicle inspection London](https://www.provehicleinspections.com/vehicle-inspection-london): all of Greater London; car supermarkets, the North Circular and A13 dealers, ULEZ checks
-- [Pre-purchase car inspection Essex](https://www.provehicleinspections.com/pre-purchase-car-inspection-essex): our home county; the A127 and A13 dealer strips, Chelmsford, Colchester and Southend
-- [Luton and Dunstable](https://www.provehicleinspections.com/vehicle-inspection-luton): Tenby Car Supermarket, the Dunstable Road dealers and Dunstable
-- [Cambridge](https://www.provehicleinspections.com/vehicle-inspection-cambridge): Marshall on Newmarket Road, Vindis on Milton Road and the city-centre bollards
-- [Peterborough](https://www.provehicleinspections.com/vehicle-inspection-peterborough): Motorpoint, Big Motoring World and the Fengate dealers, City Auction Group
-- [Leicester](https://www.provehicleinspections.com/vehicle-inspection-leicester): Welford Road, Narborough Road, Melton Road and Sytner at Meridian
-- [Nottingham](https://www.provehicleinspections.com/vehicle-inspection-nottingham): the Lenton Lane dealer estate, Arnold Clark and BCA Nottingham
-- [Birmingham](https://www.provehicleinspections.com/vehicle-inspection-birmingham): Motorpoint Lichfield Road, the Stratford Road and Coventry Road strips, BCA Perry Barr and the Clean Air Zone
-- [Coventry](https://www.provehicleinspections.com/vehicle-inspection-coventry): Motorpoint off Jimmy Hill Way, Sytner BMW on Holyhead Road, Listers Audi on the Fletchamstead Highway; no Clean Air Zone
-- [Northampton](https://www.provehicleinspections.com/vehicle-inspection-northampton): Riverside and Bedford Road dealers, Manheim Northampton at Brackmills
-- [Norwich](https://www.provehicleinspections.com/vehicle-inspection-norwich): Motorpoint Turnpike Close, the Cromer Road and Hall Road dealers, Postwick
-- [Ipswich](https://www.provehicleinspections.com/vehicle-inspection-ipswich): Ransomes Europark and Norwich Road dealers, Hammond Cars; Motorpoint closed in October 2026
+- [Vehicle inspection London](https://www.provehicleinspections.com/vehicle-inspection-london): all of Greater London, including Enfield, Walthamstow, Ilford, Romford, Barnet, Croydon, Wembley and Bromley
+- [Pre-purchase car inspection Essex](https://www.provehicleinspections.com/pre-purchase-car-inspection-essex): Epping, Harlow, Brentwood, Chelmsford, Basildon, Southend-on-Sea, Colchester and Braintree
+- [Luton and Dunstable](https://www.provehicleinspections.com/vehicle-inspection-luton): Luton, Dunstable, Houghton Regis, Leighton Buzzard, Harpenden and Hitchin
+- [Cambridge](https://www.provehicleinspections.com/vehicle-inspection-cambridge): Cambridge, Histon, Milton, Great Shelford, Sawston, Cambourne and Waterbeach
+- [Peterborough](https://www.provehicleinspections.com/vehicle-inspection-peterborough): Peterborough, Whittlesey, Yaxley, Market Deeping, Oundle and Huntingdon
+- [Leicester](https://www.provehicleinspections.com/vehicle-inspection-leicester): Leicester, Oadby, Wigston, Glenfield, Syston, Birstall and Blaby
+- [Nottingham](https://www.provehicleinspections.com/vehicle-inspection-nottingham): Nottingham, Beeston, West Bridgford, Arnold, Hucknall, Carlton and Long Eaton
+- [Birmingham](https://www.provehicleinspections.com/vehicle-inspection-birmingham): Birmingham, Sutton Coldfield, Solihull, Erdington, Edgbaston, Hall Green and Castle Bromwich
+- [Coventry](https://www.provehicleinspections.com/vehicle-inspection-coventry): Coventry, Earlsdon, Allesley, Tile Hill, Walsgrave and Binley
+- [Northampton](https://www.provehicleinspections.com/vehicle-inspection-northampton): Northampton, Kingsthorpe, Weston Favell, Duston, Moulton and Brixworth
+- [Norwich](https://www.provehicleinspections.com/vehicle-inspection-norwich): Norwich, Sprowston, Thorpe St Andrew, Hellesdon, Costessey, Wymondham and Hethersett
+- [Ipswich](https://www.provehicleinspections.com/vehicle-inspection-ipswich): Ipswich, Kesgrave, Martlesham, Woodbridge, Felixstowe and Hadleigh
 - [Hertfordshire](https://www.provehicleinspections.com/vehicle-inspection-hertfordshire): Cheshunt, Hoddesdon, Hertford, Watford, St Albans and Stevenage
 - [Cambridgeshire](https://www.provehicleinspections.com/vehicle-inspection-cambridgeshire): Huntingdon, Ely, St Neots, March and Wisbech
-- [Suffolk](https://www.provehicleinspections.com/vehicle-inspection-suffolk): Ipswich, Bury St Edmunds, Lowestoft and the coast
-- [Norfolk](https://www.provehicleinspections.com/vehicle-inspection-norfolk): Norwich, King's Lynn, Great Yarmouth and the coast; Sandles, Anglia Car Auctions and EAMA Wymondham
+- [Suffolk](https://www.provehicleinspections.com/vehicle-inspection-suffolk): Ipswich, Bury St Edmunds, Lowestoft, Felixstowe, Newmarket and Sudbury
+- [Norfolk](https://www.provehicleinspections.com/vehicle-inspection-norfolk): Norwich, King's Lynn, Great Yarmouth, Thetford, Dereham and Cromer
 - [South Lincolnshire](https://www.provehicleinspections.com/vehicle-inspection-lincolnshire): Grantham, Stamford, Spalding, Boston and Sleaford
-- [Nottinghamshire](https://www.provehicleinspections.com/vehicle-inspection-nottinghamshire): Mansfield, Sutton-in-Ashfield, Newark, Worksop and Retford; Available Car and the Southwell Road West dealers
-- [Northamptonshire](https://www.provehicleinspections.com/vehicle-inspection-northamptonshire): Kettering, Corby, Wellingborough, Rushden, Daventry and Towcester; Premier Car Supermarket
-- [Leicestershire and Rutland](https://www.provehicleinspections.com/vehicle-inspection-leicestershire): Loughborough, Hinckley, Market Harborough, Melton Mowbray, Oakham and Uppingham; Available Car and BCA Donington Park
-- [Bedfordshire](https://www.provehicleinspections.com/vehicle-inspection-bedfordshire): Bedford, Kempston, Luton, Leighton Buzzard, Biggleswade and Sandy; BCA Bedford
-- [West Midlands](https://www.provehicleinspections.com/vehicle-inspection-west-midlands): Birmingham, Coventry, Solihull, Wolverhampton, Walsall and Dudley; only Birmingham charges a Clean Air Zone
-- [Warwickshire](https://www.provehicleinspections.com/vehicle-inspection-warwickshire): Nuneaton, Rugby, Warwick, Leamington Spa, Kenilworth and Stratford-upon-Avon; Nuneaton Car Sales, Allen Ford Rugby and the Listers dealers in Stratford
+- [Nottinghamshire](https://www.provehicleinspections.com/vehicle-inspection-nottinghamshire): Mansfield, Sutton-in-Ashfield, Newark, Worksop and Retford
+- [Northamptonshire](https://www.provehicleinspections.com/vehicle-inspection-northamptonshire): Kettering, Corby, Wellingborough, Rushden, Daventry and Towcester
+- [Leicestershire and Rutland](https://www.provehicleinspections.com/vehicle-inspection-leicestershire): Loughborough, Hinckley, Market Harborough, Melton Mowbray, Oakham and Uppingham
+- [Bedfordshire](https://www.provehicleinspections.com/vehicle-inspection-bedfordshire): Bedford, Kempston, Luton, Leighton Buzzard, Biggleswade and Sandy
+- [West Midlands](https://www.provehicleinspections.com/vehicle-inspection-west-midlands): Birmingham, Coventry, Solihull, Wolverhampton, Walsall and Dudley
+- [Warwickshire](https://www.provehicleinspections.com/vehicle-inspection-warwickshire): Nuneaton, Rugby, Warwick, Leamington Spa, Kenilworth and Stratford-upon-Avon
 
 ## Mechanical inspection by area
 
@@ -72,6 +89,7 @@ The £499.99 mechanical inspection, for a fault after garage work or after buyin
 
 Used car buying guides written by Henry, each answering one question with sourced figures. Index: https://www.provehicleinspections.com/guides
 
+- [What should you ask a car inspector before you book?](https://www.provehicleinspections.com/guides/what-to-ask-a-car-inspector-before-you-book): the questions buyers are told to ask, each with our own answer: qualifications and insurance, the diagnostic tool and fault codes, cold start and road test, the underside, paint depth, the report and the total price
 - [How much does a pre-purchase car inspection cost in the UK?](https://www.provehicleinspections.com/guides/pre-purchase-car-inspection-cost-uk): AA, RAC, ClickMechanic, CarExamer and independent prices as published on 19 October 2026, what the 'from' means, what is left out
 - [AA vs RAC vs independent: which car inspection should you book?](https://www.provehicleinspections.com/guides/aa-vs-rac-vs-independent-car-inspection): side-by-side table of price, points, road test, scan, history check, who turns up, turnaround and the cars each refuses
 - [Is a pre-purchase car inspection worth it?](https://www.provehicleinspections.com/guides/is-a-pre-purchase-car-inspection-worth-it): the arithmetic, the 2026 data, three real October 2026 cases, when it is most and least worth it
