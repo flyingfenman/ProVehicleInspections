@@ -2,9 +2,10 @@
 
 import Image from "next/image"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { ChevronsDown, Quote } from "lucide-react"
+import { ChevronsDown, ExternalLink, Quote } from "lucide-react"
 import { reviews } from "@/lib/reviews"
 import { FullReviewButton } from "@/components/full-review-button"
+import { SITE } from "./site"
 
 // "What our customers say about us": every real review, each with a vehicle photo beside it, in a window that shows
 // two and a half cards at a time. The half card is the hint: scroll down inside the window (wheel, trackpad, finger
@@ -149,10 +150,22 @@ export function Reviews({ placement = "hero" }: { placement?: "hero" | "below-ma
         )}
       </div>
 
-      <p className={`mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary ${lg("lg:justify-start")}`}>
-        <ChevronsDown className="h-5 w-5" aria-hidden="true" />
-        Scroll to read all {count} reviews
-      </p>
+      {/* The scroll hint and the way out to the Google profile share one line on a tablet and a laptop, so the button
+          adds no height there (measured in the home page hero). On a phone the button sits under the hint. */}
+      <div className={`mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 ${lg("lg:justify-between")}`}>
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <ChevronsDown className="h-5 w-5" aria-hidden="true" />
+          Scroll to read all {count} reviews
+        </p>
+        <a
+          href={SITE.googleReviews}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+        >
+          Read our reviews on Google <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
     </div>
   )
 }

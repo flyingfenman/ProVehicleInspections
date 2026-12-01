@@ -21,6 +21,13 @@ function Block({ block }: { block: GuideBlock }) {
       return (
         <p className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-4 text-sm leading-relaxed text-foreground">{renderInline(block.text)}</p>
       )
+    case "qa":
+      return (
+        <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-5">
+          <h3 className="text-lg font-bold leading-snug text-foreground sm:text-xl">{block.question}</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{renderInline(block.answer)}</p>
+        </div>
+      )
     case "ul":
       return (
         <ul className="mt-4 space-y-2 pl-5">
@@ -72,6 +79,10 @@ function Block({ block }: { block: GuideBlock }) {
   }
 }
 
+function plainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+}
+
 export function GuidePage({ guide }: { guide: Guide }) {
   const url = `${SITE_URL}${guidePath(guide)}`
   const related = guide.related.map((slug) => guides.find((other) => other.slug === slug)).filter((other): other is Guide => Boolean(other))
@@ -103,11 +114,17 @@ export function GuidePage({ guide }: { guide: Guide }) {
       ],
     },
   ]
-  if (guide.faqs?.length) {
+  // Questions answered in the body of the guide ("qa" blocks) and the ones in the list at the end are all the page's
+  // FAQ markup. A link in an answer is written [label](href), so the markup keeps the label only.
+  const questions = [
+    ...guide.blocks.flatMap((block) => (block.type === "qa" ? [{ question: block.question, answer: plainText(block.answer) }] : [])),
+    ...(guide.faqs ?? []),
+  ]
+  if (questions.length) {
     structuredData.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: guide.faqs.map((faq) => ({
+      mainEntity: questions.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },

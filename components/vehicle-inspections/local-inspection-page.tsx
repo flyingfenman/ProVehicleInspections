@@ -44,6 +44,11 @@ function areaFaqs(name: string) {
         "No. Most people aren't. I inspect the car with the seller or dealer, send you the video, photos and report afterwards, and then we go through it together.",
     },
     {
+      question: "Are you qualified and insured?",
+      answer:
+        "Yes. I hold a Level 3 Extended Diploma in Engineering and grew up in the motor trade. I carry motor trade insurance, which covers the road test, along with public liability and professional indemnity insurance.",
+    },
+    {
       question: "Will you tell me whether to buy it?",
       answer:
         "I'll tell you what I found, what matters, what doesn't, and roughly what it'll cost to put right. The decision is yours, but you'll get my honest view. I get nothing from the sale either way.",

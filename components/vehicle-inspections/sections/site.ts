@@ -8,4 +8,7 @@ export const SITE = {
   serves: SERVICE_AREA.long,
   whatsapp: "https://wa.me/441992245660",
   phoneDisplay: "01992 245660",
+  // The business's Google profile, from Henry's own share link (1 December 2026). The button under the reviews
+  // opens it, and the business schema names it.
+  googleReviews: "https://share.google/KZvjoKoGyXK6tn0PC",
 }
