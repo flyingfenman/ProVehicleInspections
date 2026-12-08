@@ -93,10 +93,9 @@ export function clashesWithBooking(slotStart: string, slotEnd: string, bookingSt
 // The other inspection sites read this site's free times before they offer one, so a block here takes the same times
 // off Epping Car Buyer and Stamford Car Buyer too. To open a time again, delete its line.
 const BLOCKED_TIMES: { date: string; from: string; to: string }[] = [
-  // Saturday 5 December 2026: blocked all day (Henry, 4 Dec 2026) apart from the 10am he agreed with a customer (Henry,
-  // 4 Dec 2026, evening). Only a 10am start is offered, and the day is full again once that is booked.
-  { date: "2026-12-05", from: "09:00", to: "10:00" },
-  { date: "2026-12-05", from: "11:30", to: "18:00" },
+  // Wednesday 9 December 2026, all day (Henry, 8 Dec 2026: "Please block tomorrow off"). A booking already paid for on
+  // that day still stands.
+  { date: "2026-12-09", from: "09:00", to: "18:00" },
 ]
 
 // Each block as a start and end instant, worked out the first time it is needed and kept.
