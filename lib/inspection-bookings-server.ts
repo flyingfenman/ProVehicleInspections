@@ -30,7 +30,10 @@ async function listBookings(created: Stripe.RangeQueryParam): Promise<DiaryBooki
     })
 
     for (const session of response.data) {
-      if (session.status === "expired") continue
+      // Only a paid booking takes a time off the calendar. A checkout that is still open, or has been left unpaid,
+      // holds nothing (Henry, 9 Dec 2026): two customers can be on the Stripe page for the same time, and the first
+      // to pay gets it.
+      if (session.payment_status !== "paid") continue
       if (session.metadata?.type !== "inspection_booking") continue
       if (typeof session.metadata?.slotStart !== "string" || typeof session.metadata?.slotEnd !== "string") continue
       bookings.push({ start: session.metadata.slotStart, end: session.metadata.slotEnd, created: session.created })
@@ -54,10 +57,9 @@ export function lookbackParts(windowStart: number, now: number, parts: number = 
   })
 }
 
-// Fetches every inspection-booking Checkout Session created in the lookback window that isn't expired,
-// i.e. still open (customer is mid-checkout) or already paid. Both count as "occupying" their slot, so a
-// slot becomes unavailable to other customers the moment someone starts paying for it, not only once they
-// finish.
+// Fetches every inspection-booking Checkout Session created in the lookback window that has been paid for.
+// Only these occupy their slot. An open or unpaid checkout never holds a time, so a customer who opens the
+// payment page and walks away cannot take a time off the calendar.
 export async function getOccupiedRanges(lookbackDays: number): Promise<OccupiedRange[]> {
   const now = Math.floor(Date.now() / 1000)
   const windowStart = now - 60 * 60 * 24 * lookbackDays
