@@ -31,7 +31,7 @@ function cleanText(value: unknown, maxLength: number): string {
 const METADATA_MAX = 500
 
 // The customer's own earlier checkout for this booking, left open when they came back from the Stripe page.
-// It would otherwise hold their time for 30 minutes and tell them it was "just booked by someone else".
+// Closed so they are not left with two payment pages open for the same time. An unpaid checkout holds no time.
 async function releaseEarlierCheckout(sessionId: unknown) {
   if (typeof sessionId !== "string" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return
   try {
@@ -139,7 +139,8 @@ export async function POST(request: NextRequest) {
 
     await releaseEarlierCheckout(previousSessionId)
 
-    // Taken here, or taken on one of Henry's other inspection sites, which book into their own Stripe account.
+    // Taken by a PAID booking here, or taken on one of Henry's other inspection sites, which book into their own
+    // Stripe account. An open or unpaid checkout does not count (getOccupiedRanges reads paid bookings only).
     const [occupied, otherDiaries] = await Promise.all([getOccupiedRanges(LOOKBACK_DAYS), fetchOtherDiaries()])
     const alreadyTaken =
       occupied.some((range) => clashesWithBooking(slotStart, slotEnd, range.start, range.end)) ||
