@@ -19,8 +19,8 @@ export function RealReportClose({ report }: { report: RealReport }) {
             <b>Pro Vehicle Inspections</b> • {report.inspector}
           </div>
           <p className={s.termsText}>
-            The customer&apos;s name, the registration and the VIN have been removed from this page, and the photos are
-            edited only to hide number plates and signs.
+            The customer&apos;s name, the registration, the VIN and the valuation figure have been removed from this
+            page, and the photos are edited only to hide number plates and signs.
           </p>
         </div>
       </section>
