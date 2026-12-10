@@ -93,7 +93,8 @@ export function clashesWithBooking(slotStart: string, slotEnd: string, bookingSt
 // The other inspection sites read this site's free times before they offer one, so a block here takes the same times
 // off Epping Car Buyer and Stamford Car Buyer too. To open a time again, delete its line.
 const BLOCKED_TIMES: { date: string; from: string; to: string }[] = [
-  // Nothing is blocked. Wednesday 9 December 2026 was blocked on 8 Dec and freed again the same day (Henry, 8 Dec 2026).
+  // Friday 11 December 2026, 9am until 12pm (Henry, 10 Dec 2026: "book off Friday morning 9-12"). First time offered is 12pm.
+  { date: "2026-12-11", from: "09:00", to: "12:00" },
 ]
 
 // Each block as a start and end instant, worked out the first time it is needed and kept.
