@@ -76,7 +76,7 @@ export async function fetchBookingMoves(): Promise<BookingMove[]> {
 // 22 Dec 2026, Henry: the customer paid for Wednesday 23 December 14:00 moved to 13 January, and the time goes to
 // another customer.
 const FREED_BOOKINGS: { from: string; freedAt: string }[] = [
-  { from: "2026-12-23T14:00:00.000Z", freedAt: "2026-12-22T16:05:00.000Z" },
+  { from: "2026-12-23T14:00:00.000Z", freedAt: "2026-12-22T15:59:00.000Z" },
 ]
 
 // The diary's bookings, each at the time it is really booked for now.
