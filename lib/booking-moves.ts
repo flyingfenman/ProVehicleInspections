@@ -67,16 +67,44 @@ export async function fetchBookingMoves(): Promise<BookingMove[]> {
   }
 }
 
+// Paid bookings that no longer hold the time they were paid for, set by hand here when the lead tool's list cannot
+// be used yet (the customer has a new date that has not been entered in the lead tool). A booking that starts at
+// `from` and was paid before `freedAt` is taken off the calendar. A booking made after `freedAt` for the same time
+// is a new customer and keeps the time. A move in the lead tool's list for the same booking always wins, so moving
+// the booking there later holds its new time as usual. Delete an entry once its time has passed.
+//
+// 22 Dec 2026, Henry: the customer paid for Wednesday 23 December 14:00 moved to 13 January, and the time goes to
+// another customer.
+const FREED_BOOKINGS: { from: string; freedAt: string }[] = [
+  { from: "2026-12-23T14:00:00.000Z", freedAt: "2026-12-22T16:05:00.000Z" },
+]
+
 // The diary's bookings, each at the time it is really booked for now.
-export function applyBookingMoves(bookings: DiaryBooking[], moves: BookingMove[]): { start: string; end: string }[] {
-  return bookings.map((booking) => {
+export function applyBookingMoves(
+  bookings: DiaryBooking[],
+  moves: BookingMove[],
+  freed: { from: string; freedAt: string }[] = FREED_BOOKINGS,
+): { start: string; end: string }[] {
+  const held: { start: string; end: string }[] = []
+  for (const booking of bookings) {
     const original = { start: booking.start, end: booking.end }
     const start = new Date(booking.start).getTime()
     const end = new Date(booking.end).getTime()
     const move = moves.find((m) => m.from === start && booking.created * 1000 < m.movedAt)
-    if (!move) return original
-    const newEnd = move.end ?? move.start + (end - start)
-    if (!(newEnd > move.start)) return original
-    return { start: new Date(move.start).toISOString(), end: new Date(newEnd).toISOString() }
-  })
+    if (move) {
+      const newEnd = move.end ?? move.start + (end - start)
+      if (newEnd > move.start) {
+        held.push({ start: new Date(move.start).toISOString(), end: new Date(newEnd).toISOString() })
+        continue
+      }
+      held.push(original)
+      continue
+    }
+    const isFreed = freed.some(
+      (f) => new Date(f.from).getTime() === start && booking.created * 1000 < new Date(f.freedAt).getTime(),
+    )
+    if (isFreed) continue
+    held.push(original)
+  }
+  return held
 }
