@@ -97,7 +97,9 @@ const BLOCKED_TIMES: { date: string; from: string; to: string }[] = [
   { date: "2026-12-22", from: "09:00", to: "18:00" },
   // Wednesday 23 December is open for 10am only (Henry, 22 Dec 2026: "unblock the timing ... Wednesday 10am"). 10:00 to 11:30 fits a Premium (90 minutes).
   { date: "2026-12-23", from: "09:00", to: "10:00" },
-  { date: "2026-12-23", from: "11:30", to: "18:00" },
+  // Also open for 2pm (Henry, 22 Dec 2026, a second customer). 14:00 to 15:30 fits a Premium.
+  { date: "2026-12-23", from: "11:30", to: "14:00" },
+  { date: "2026-12-23", from: "15:30", to: "18:00" },
   { date: "2026-12-24", from: "09:00", to: "18:00" },
 ]
 
