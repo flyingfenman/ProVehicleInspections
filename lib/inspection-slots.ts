@@ -93,11 +93,7 @@ export function clashesWithBooking(slotStart: string, slotEnd: string, bookingSt
 // The other inspection sites read this site's free times before they offer one, so a block here takes the same times
 // off Epping Car Buyer and Stamford Car Buyer too. To open a time again, delete its line.
 const BLOCKED_TIMES: { date: string; from: string; to: string }[] = [
-  // Wednesday 23 December is open for 10am and 2pm only (Henry, 22 Dec 2026). 10:00 to 11:30 and 14:00 to 15:30 fit a Premium (90 minutes).
-  { date: "2026-12-23", from: "09:00", to: "10:00" },
-  { date: "2026-12-23", from: "11:30", to: "14:00" },
-  { date: "2026-12-23", from: "15:30", to: "18:00" },
-  // Thursday 24 to Thursday 31 December 2026, all day (Henry, 23 Dec 2026: "Out from Christmas Eve ... up until 1 January", then "available from 1 January"). First day back is Friday 1 January.
+  // Thursday 24 December 2026 to Sunday 3 January 2027, all day (Henry, 23 Dec 2026: "Out from Christmas Eve ... up until 1 January"; 26 Dec 2026: "no availability until the 4th of January"). First day back is Monday 4 January.
   { date: "2026-12-24", from: "09:00", to: "18:00" },
   { date: "2026-12-25", from: "09:00", to: "18:00" },
   { date: "2026-12-26", from: "09:00", to: "18:00" },
@@ -106,6 +102,9 @@ const BLOCKED_TIMES: { date: string; from: string; to: string }[] = [
   { date: "2026-12-29", from: "09:00", to: "18:00" },
   { date: "2026-12-30", from: "09:00", to: "18:00" },
   { date: "2026-12-31", from: "09:00", to: "18:00" },
+  { date: "2027-01-01", from: "09:00", to: "18:00" },
+  { date: "2027-01-02", from: "09:00", to: "18:00" },
+  { date: "2027-01-03", from: "09:00", to: "18:00" },
 ]
 
 // Each block as a start and end instant, worked out the first time it is needed and kept.
