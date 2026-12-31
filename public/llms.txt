@@ -1,12 +1,12 @@
 # Pro Vehicle Inspections
 
-> Independent mobile pre-purchase car inspections and EV and plug-in hybrid battery health checks. We travel to the car wherever it is for sale across Greater London, Essex, Hertfordshire, Bedfordshire, Cambridgeshire, Suffolk, Norfolk, Northamptonshire, Leicestershire, Rutland, Nottinghamshire, South Lincolnshire, the West Midlands and Warwickshire, including Birmingham and Coventry. Prices are the same everywhere in that area, with no call-out or mileage charge.
+> Independent mobile pre-purchase car inspections and EV and plug-in hybrid battery health checks. We travel to the car wherever it is for sale across Greater London, Essex, Hertfordshire, Bedfordshire, Cambridgeshire, Suffolk, Norfolk, Northamptonshire, Leicestershire, Rutland, Nottinghamshire, South Lincolnshire, the West Midlands and Warwickshire, including Birmingham and Coventry, and in the south across West Sussex, Surrey, Hampshire, Kent and Brighton, including Bognor Regis, Chichester, Worthing, Brighton, Portsmouth, Southampton, Winchester, Guildford, Crawley and Horsham. Prices are the same everywhere in that area, with no call-out or mileage charge.
 
 Pro Vehicle Inspections is run by Henry. Open Monday to Friday 08:00 to 18:00, Saturday and Sunday 10:00 to 16:00. Phone and WhatsApp: 01992 245660. Written enquiries: the contact form at https://www.provehicleinspections.com/contact. Website: https://www.provehicleinspections.com
 
 ## Services
 
-- [Vehicle inspections](https://www.provehicleinspections.com/): Standard (£249.99, 160-point) and Premium (£299.99, 260-point) pre-purchase inspections with diagnostics, road test, history check, video review, photo evidence, same-day report and personal buying guidance.
+- [Vehicle inspections](https://www.provehicleinspections.com/): Standard (£249.99, 160-point) and Premium (£299.99, 260-point) pre-purchase inspections with diagnostics, road test, history check, video review, photo evidence, a report within 24 hours and personal buying guidance.
 - [Mechanical inspection](https://www.provehicleinspections.com/mechanical-inspection): £499.99 independent, unbiased report on a fault after garage work (such as a part failing soon after a cambelt change) or after buying a car from a dealer. Full diagnostic scan with live data, photos and video, a written report on the findings and likely cause, and a signed statement of truth for a Small Claims case. The engine is left sealed so the evidence is undisturbed, and we do not attend court.
 - [What we inspect](https://www.provehicleinspections.com/what-we-inspect): the full 260-point Premium checklist.
 - [EV and hybrid battery health check](https://www.provehicleinspections.com/ev-battery-health-check): CARA Approved Autel State of Health report for compatible electric and plug-in hybrid cars, £149.99 on its own or £49.99 with an inspection.
@@ -16,7 +16,7 @@ Pro Vehicle Inspections is run by Henry. Open Monday to Friday 08:00 to 18:00, S
 
 Each answered in full at https://www.provehicleinspections.com/guides/what-to-ask-a-car-inspector-before-you-book
 
-- Who inspects the car: Henry, who owns the business. He holds a Level 3 Extended Diploma in Engineering and grew up in the motor trade.
+- Who inspects the car: Henry, who owns the business, across London, Essex, Hertfordshire, East Anglia and the Midlands. He holds a Level 3 Extended Diploma in Engineering and grew up in the motor trade.
 - Insurance: motor trade insurance, which covers the road test, along with public liability and professional indemnity insurance.
 - Independence: the buyer books and pays. Nothing is taken from the seller or the dealer and nothing is earned from the sale.
 - Diagnostic tool: an Autel diagnostic tablet on every car, with VCDS as well on Volkswagen group cars and Autocom when a car needs it. Every system the tool can reach is scanned, not only the engine, and the report lists each system and every fault code. Where the car reports it, the distance driven since the codes were last cleared is noted.
@@ -25,7 +25,7 @@ Each answered in full at https://www.provehicleinspections.com/guides/what-to-as
 - Paint depth: readings on suitable panels in the Premium inspection.
 - Live data: read in the Premium inspection, where the car provides it.
 - What is not done: nothing is taken apart. The engine and gearbox stay sealed and no trim is removed.
-- The report: sent the same day with a video review and photos, and then Henry goes through it with the buyer. A real Premium report is at https://www.provehicleinspections.com/sample-report
+- The report: sent within 24 hours with a video review and photos, and then Henry goes through it with the buyer. A real Premium report is at https://www.provehicleinspections.com/sample-report
 - The buyer does not need to be there. We arrange the visit with the dealer or the private seller.
 - Price: Standard £249.99, Premium £299.99, and the EV battery report £49.99 with an inspection or £149.99 on its own, with no call-out or mileage charge.
 
@@ -57,6 +57,25 @@ One page per area. The price is the same everywhere we cover, with no call-out o
 - [West Midlands](https://www.provehicleinspections.com/vehicle-inspection-west-midlands): Birmingham, Coventry, Solihull, Wolverhampton, Walsall and Dudley
 - [Warwickshire](https://www.provehicleinspections.com/vehicle-inspection-warwickshire): Nuneaton, Rugby, Warwick, Leamington Spa, Kenilworth and Stratford-upon-Avon
 
+### South coast and Kent
+
+All of West Sussex, Surrey, Hampshire and Kent, with Brighton, Hove and Lewes, so the area runs from the coast right up to the London border. The report follows within 24 hours. Same prices as everywhere else, with no call-out or mileage charge. The EV battery State of Health check is not offered in these counties yet.
+
+- [Bognor Regis](https://www.provehicleinspections.com/vehicle-inspection-bognor-regis): Bognor Regis, Felpham, Aldwick, Pagham, Rose Green, North Bersted, Middleton-on-Sea, Barnham, Yapton, Eastergate, Littlehampton, Rustington and Arundel
+- [Chichester](https://www.provehicleinspections.com/vehicle-inspection-chichester): Chichester, Fishbourne, Bosham, Lavant, Westhampnett, Tangmere, Birdham, East Wittering, Selsey, Southbourne, Emsworth, Midhurst and Petersfield
+- [Worthing](https://www.provehicleinspections.com/vehicle-inspection-worthing): Worthing, Goring-by-Sea, Durrington, Broadwater, West Tarring, Findon, Ferring, Angmering, Sompting, Lancing, Shoreham-by-Sea, Southwick and Steyning
+- [Brighton](https://www.provehicleinspections.com/vehicle-inspection-brighton): Brighton, Hove, Portslade, Kemptown, Patcham, Hollingbury, Woodingdean, Rottingdean, Saltdean, Peacehaven, Newhaven, Lewes and Burgess Hill
+- [Portsmouth](https://www.provehicleinspections.com/vehicle-inspection-portsmouth): Portsmouth, Southsea, Fratton, North End, Hilsea, Cosham, Drayton, Havant, Waterlooville, Hayling Island, Portchester, Fareham and Gosport
+- [Southampton](https://www.provehicleinspections.com/vehicle-inspection-southampton): Southampton, Shirley, Bitterne, Woolston, Portswood, Bassett, Totton, Eastleigh, Chandler's Ford, Hedge End, West End, Bursledon and Hythe
+- [Winchester](https://www.provehicleinspections.com/vehicle-inspection-winchester): Winchester, Kings Worthy, Littleton, Twyford, Colden Common, Otterbourne, Shawford, Hursley, Bishop's Waltham, Alresford, Four Marks, Alton and Basingstoke
+- [Guildford](https://www.provehicleinspections.com/vehicle-inspection-guildford): Guildford, Merrow, Burpham, Shalford, Bramley, Godalming, Milford, Haslemere, Cranleigh, Farnham, Aldershot, Farnborough and Woking
+- [Crawley](https://www.provehicleinspections.com/vehicle-inspection-crawley): Crawley, Three Bridges, Pound Hill, Ifield, Tilgate, Broadfield, Maidenbower, Gatwick, Horley, Copthorne, East Grinstead, Haywards Heath and Reigate
+- [Horsham](https://www.provehicleinspections.com/vehicle-inspection-horsham): Horsham, Roffey, Broadbridge Heath, Southwater, Slinfold, Rudgwick, Billingshurst, Pulborough, Storrington, West Chiltington, Cowfold, Partridge Green and Henfield
+- [West Sussex](https://www.provehicleinspections.com/vehicle-inspection-west-sussex): Bognor Regis, Chichester, Littlehampton, Worthing, Shoreham-by-Sea, Horsham, Crawley, Haywards Heath, Burgess Hill, East Grinstead, Midhurst and Petworth
+- [Surrey](https://www.provehicleinspections.com/vehicle-inspection-surrey): Guildford, Woking, Camberley, Farnham, Godalming, Dorking, Leatherhead, Epsom, Reigate, Redhill, Staines-upon-Thames and Weybridge
+- [Hampshire](https://www.provehicleinspections.com/vehicle-inspection-hampshire): Portsmouth, Southampton, Winchester, Basingstoke, Andover, Aldershot, Farnborough, Fleet, Fareham, Havant, Petersfield and Lymington
+- [Kent](https://www.provehicleinspections.com/vehicle-inspection-kent): Maidstone, Canterbury, Tunbridge Wells, Ashford, Dartford, Gravesend, Sevenoaks, Tonbridge, Chatham, Gillingham, Folkestone and Margate
+
 ## Mechanical inspection by area
 
 The £499.99 mechanical inspection, for a fault after garage work or after buying from a dealer, has a page for each area we cover. Same price in every one, with no call-out or mileage charge.
@@ -84,6 +103,20 @@ The £499.99 mechanical inspection, for a fault after garage work or after buyin
 - [Mechanical inspection Bedfordshire](https://www.provehicleinspections.com/mechanical-inspection/bedfordshire)
 - [Mechanical inspection West Midlands](https://www.provehicleinspections.com/mechanical-inspection/west-midlands)
 - [Mechanical inspection Warwickshire](https://www.provehicleinspections.com/mechanical-inspection/warwickshire)
+- [Mechanical inspection Bognor Regis](https://www.provehicleinspections.com/mechanical-inspection/bognor-regis)
+- [Mechanical inspection Chichester](https://www.provehicleinspections.com/mechanical-inspection/chichester)
+- [Mechanical inspection Worthing](https://www.provehicleinspections.com/mechanical-inspection/worthing)
+- [Mechanical inspection Brighton](https://www.provehicleinspections.com/mechanical-inspection/brighton)
+- [Mechanical inspection Portsmouth](https://www.provehicleinspections.com/mechanical-inspection/portsmouth)
+- [Mechanical inspection Southampton](https://www.provehicleinspections.com/mechanical-inspection/southampton)
+- [Mechanical inspection Winchester](https://www.provehicleinspections.com/mechanical-inspection/winchester)
+- [Mechanical inspection Guildford](https://www.provehicleinspections.com/mechanical-inspection/guildford)
+- [Mechanical inspection Crawley](https://www.provehicleinspections.com/mechanical-inspection/crawley)
+- [Mechanical inspection Horsham](https://www.provehicleinspections.com/mechanical-inspection/horsham)
+- [Mechanical inspection West Sussex](https://www.provehicleinspections.com/mechanical-inspection/west-sussex)
+- [Mechanical inspection Surrey](https://www.provehicleinspections.com/mechanical-inspection/surrey)
+- [Mechanical inspection Hampshire](https://www.provehicleinspections.com/mechanical-inspection/hampshire)
+- [Mechanical inspection Kent](https://www.provehicleinspections.com/mechanical-inspection/kent)
 
 ## Guides
 

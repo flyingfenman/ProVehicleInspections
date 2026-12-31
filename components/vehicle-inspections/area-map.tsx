@@ -1,12 +1,36 @@
-import { areaPath, getArea, type Area } from "@/lib/areas"
+import { areaPath, getArea, type Area, type InspectorKey } from "@/lib/areas"
 import { mechanicalAreaPath } from "@/lib/areas/mechanical"
-import { CITY_PINS, CONTEXT_PATHS, MAP_VIEWBOX, MINOR_LABELS, REGION_LABELS, REGION_PATHS } from "@/lib/areas/map-shapes"
+import { CITY_PINS, CONTEXT_PATHS, COVERED_PATH, MAP_VIEWBOX, MINOR_LABELS, REGION_LABELS, REGION_PATHS, SOUTH_COAST_MAP, type AreaMapShapes } from "@/lib/areas/map-shapes"
 import { cn } from "@/lib/utils"
 
 // The areas we cover as a map: every county and city page is a link. Plain server-rendered SVG built from ONS
 // boundaries by scripts/build-area-map.mjs, so there are no map tiles, scripts or cookies. `highlight` takes an
 // area slug and marks that county or city, for use on the area pages themselves. `service="mechanical"` points every
 // county and city at its mechanical inspection page instead of its pre-purchase one.
+//
+// There are two maps. The main one is every county we cover, from Nottinghamshire down to the south coast.
+// `map="south-coast"` is the south coast counties again, drawn closer in so each of its ten cities has room for a pin
+// and its name. A south coast area page gets the closer map without asking, as long as its own county or city is on
+// it: Kent is only an edge of the closer map, so the Kent page shows the main one.
+
+type MapKey = "main" | InspectorKey
+
+const MAPS: Record<MapKey, AreaMapShapes & { label: string }> = {
+  main: {
+    viewBox: MAP_VIEWBOX,
+    regionPaths: REGION_PATHS,
+    contextPaths: CONTEXT_PATHS,
+    coveredPath: COVERED_PATH,
+    regionLabels: REGION_LABELS,
+    minorLabels: MINOR_LABELS,
+    cityPins: CITY_PINS,
+    label: "Map of the counties and cities we cover. Each one links to its page.",
+  },
+  "south-coast": {
+    ...SOUTH_COAST_MAP,
+    label: "Map of the south coast counties and cities we cover: West Sussex, Surrey and Hampshire, up to the London border, with Kent to the east. Each one links to its page.",
+  },
+}
 
 const PIN_LABEL: Record<"left" | "right" | "below" | "above", { dx: number; dy: string; anchor: "start" | "middle" | "end" }> = {
   left: { dx: -15, dy: "0", anchor: "end" },
@@ -17,15 +41,18 @@ const PIN_LABEL: Record<"left" | "right" | "below" | "above", { dx: number; dy: 
 
 type MapService = "pre-purchase" | "mechanical"
 
-export function AreaMap({ highlight, className, service = "pre-purchase" }: { highlight?: string; className?: string; service?: MapService }) {
+export function AreaMap({ highlight, className, service = "pre-purchase", map }: { highlight?: string; className?: string; service?: MapService; map?: MapKey }) {
   const mechanical = service === "mechanical"
   const hrefFor = (area: Area) => (mechanical ? mechanicalAreaPath(area) : areaPath(area))
   const labelFor = (area: Area) => `${mechanical ? "Mechanical inspections" : "Car inspections"} in ${area.name}`
-  const regions = Object.entries(REGION_PATHS).flatMap(([slug, d]) => {
+  const group = highlight ? getArea(highlight)?.inspector : undefined
+  const onGroupMap = group && highlight ? highlight in MAPS[group].regionPaths || highlight in MAPS[group].cityPins : false
+  const shapes = MAPS[map ?? (onGroupMap ? group : undefined) ?? "main"]
+  const regions = Object.entries(shapes.regionPaths).flatMap(([slug, d]) => {
     const area = getArea(slug)
     return area ? [{ slug, d, area }] : []
   })
-  const pins = Object.entries(CITY_PINS).flatMap(([slug, pin]) => {
+  const pins = Object.entries(shapes.cityPins).flatMap(([slug, pin]) => {
     const area = getArea(slug)
     return area ? [{ slug, pin, area }] : []
   })
@@ -33,15 +60,17 @@ export function AreaMap({ highlight, className, service = "pre-purchase" }: { hi
   return (
     <figure className={cn("mx-auto w-full max-w-3xl", className)}>
       <svg
-        viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
+        viewBox={`0 0 ${shapes.viewBox.width} ${shapes.viewBox.height}`}
         className="h-auto w-full select-none"
         role="group"
-        aria-label="Map of the counties and cities we cover. Each one links to its page."
+        aria-label={shapes.label}
       >
         <g aria-hidden="true">
-          {CONTEXT_PATHS.map((county) => (
+          {shapes.contextPaths.map((county) => (
             <path key={county.name} d={county.d} className="fill-slate-100 stroke-white" strokeWidth={1.5} strokeLinejoin="round" />
           ))}
+          {/* Covered land that has no county page of its own: the same colour as a covered county, with no link. */}
+          {shapes.coveredPath && <path d={shapes.coveredPath} className="fill-primary/20 stroke-white" strokeWidth={2} strokeLinejoin="round" />}
         </g>
 
         {regions.map(({ slug, d, area }) => {
@@ -65,7 +94,7 @@ export function AreaMap({ highlight, className, service = "pre-purchase" }: { hi
         {/* Labels sit above every outline and let the pointer through, so hovering a label still lights its region. */}
         <g className="pointer-events-none" aria-hidden="true">
           {regions.flatMap(({ slug }) => {
-            const label = REGION_LABELS[slug]
+            const label = shapes.regionLabels[slug]
             if (!label) return []
             const on = slug === highlight
             const spots =
@@ -95,7 +124,7 @@ export function AreaMap({ highlight, className, service = "pre-purchase" }: { hi
               </text>
             ))
           })}
-          {MINOR_LABELS.map((label) => (
+          {shapes.minorLabels.map((label) => (
             <text
               key={label.text}
               x={label.x}

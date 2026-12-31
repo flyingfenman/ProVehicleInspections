@@ -13,7 +13,11 @@ const localBusinessSchema = {
   logo: "https://www.provehicleinspections.com/images/pvi-logo-512.png",
   telephone: "+441992245660",
   image: "https://www.provehicleinspections.com/images/share-inspection.jpg",
-  description: `Independent mobile pre-purchase vehicle inspections and EV battery State of Health checks across ${SERVICE_AREA.long}.`,
+  // The EV battery check is named with its own area while it is not offered everywhere the inspections are.
+  description:
+    SERVICE_AREA.evLong === SERVICE_AREA.long
+      ? `Independent mobile pre-purchase vehicle inspections and EV battery State of Health checks across ${SERVICE_AREA.long}.`
+      : `Independent mobile pre-purchase vehicle inspections across ${SERVICE_AREA.long}. EV battery State of Health checks across ${SERVICE_AREA.evLong}.`,
   priceRange: "££",
   address: {
     "@type": "PostalAddress",

@@ -11,6 +11,11 @@ import type { Area } from "./types"
 /** The date the mechanical area wording was last checked, for the sitemap and the "last checked" line. */
 export const MECHANICAL_AREAS_UPDATED = "2026-11-26"
 
+/** When one area's mechanical page was last checked: an area added after the wording was checked carries its own date. */
+export function mechanicalAreaUpdated(area: Area) {
+  return area.updated > MECHANICAL_AREAS_UPDATED ? area.updated : MECHANICAL_AREAS_UPDATED
+}
+
 /** "vehicle-inspection-cambridge" and "pre-purchase-car-inspection-essex" become "cambridge" and "essex". */
 export function mechanicalPlace(area: Area) {
   return area.slug.replace(/^(vehicle-inspection|pre-purchase-car-inspection)-/, "")
@@ -41,5 +46,7 @@ export function mechanicalAreaTitle(area: Area) {
 
 /** Meta description, under 160 characters for every area. */
 export function mechanicalAreaDescription(area: Area) {
+  // The south coast pages never say who is at the car.
+  if (area.inspector) return `Fault after garage work or a dealer sale in ${inPlace(area)}? We come to the car: diagnostics, live data and a written report. £499.99, no mileage charge.`
   return `Fault after garage work or a dealer sale in ${inPlace(area)}? Henry comes to the car: diagnostics, live data and a written report. £499.99, no mileage charge.`
 }
