@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils"
 //
 // There are two maps. The main one is every county we cover, from Nottinghamshire down to the south coast.
 // `map="south-coast"` is the south coast counties again, drawn closer in so each of its ten cities has room for a pin
-// and its name. A south coast area page gets the closer map without asking.
+// and its name. A south coast area page gets the closer map without asking, as long as its own county or city is on
+// it: Kent is only an edge of the closer map, so the Kent page shows the main one.
 
 type MapKey = "main" | InspectorKey
 
@@ -27,7 +28,7 @@ const MAPS: Record<MapKey, AreaMapShapes & { label: string }> = {
   },
   "south-coast": {
     ...SOUTH_COAST_MAP,
-    label: "Map of the south coast counties and cities we cover: West Sussex, Surrey and Hampshire, up to the London border. Each one links to its page.",
+    label: "Map of the south coast counties and cities we cover: West Sussex, Surrey and Hampshire, up to the London border, with Kent to the east. Each one links to its page.",
   },
 }
 
@@ -44,7 +45,9 @@ export function AreaMap({ highlight, className, service = "pre-purchase", map }:
   const mechanical = service === "mechanical"
   const hrefFor = (area: Area) => (mechanical ? mechanicalAreaPath(area) : areaPath(area))
   const labelFor = (area: Area) => `${mechanical ? "Mechanical inspections" : "Car inspections"} in ${area.name}`
-  const shapes = MAPS[map ?? (highlight ? getArea(highlight)?.inspector : undefined) ?? "main"]
+  const group = highlight ? getArea(highlight)?.inspector : undefined
+  const onGroupMap = group && highlight ? highlight in MAPS[group].regionPaths || highlight in MAPS[group].cityPins : false
+  const shapes = MAPS[map ?? (onGroupMap ? group : undefined) ?? "main"]
   const regions = Object.entries(shapes.regionPaths).flatMap(([slug, d]) => {
     const area = getArea(slug)
     return area ? [{ slug, d, area }] : []

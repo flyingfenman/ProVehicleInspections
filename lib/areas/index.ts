@@ -35,6 +35,7 @@ import { horsham } from "./horsham"
 import { westSussex } from "./west-sussex"
 import { surrey } from "./surrey"
 import { hampshire } from "./hampshire"
+import { kent } from "./kent"
 import { INSPECTORS } from "./inspectors"
 import type { InspectorKey } from "./types"
 
@@ -42,8 +43,8 @@ export type { Area, AreaFaq, InspectorKey } from "./types"
 export { INSPECTORS, inspectorFor, type LocalInspector } from "./inspectors"
 
 // Cities first, then counties, in the order they are listed on the site. The south coast follows as a group of its
-// own (see ./inspectors.ts). It is drawn by county borders, not by distance: all of West Sussex, Surrey and Hampshire,
-// with Brighton and Hove and the Lewes district.
+// own (see ./inspectors.ts). It is drawn by county borders, not by distance: all of West Sussex, Surrey, Hampshire and
+// Kent, with Brighton and Hove and the Lewes district.
 export const areas: Area[] = [
   london,
   essex,
@@ -81,6 +82,7 @@ export const areas: Area[] = [
   westSussex,
   surrey,
   hampshire,
+  kent,
 ]
 
 export const cityAreas = areas.filter((area) => area.kind === "city")

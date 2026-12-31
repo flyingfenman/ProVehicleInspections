@@ -9,17 +9,17 @@ const HENRY = {
   cities: "London, Luton, Cambridge, Peterborough, Leicester, Nottingham, Birmingham, Coventry, Northampton, Norwich and Ipswich",
 }
 
-// The south coast (./inspectors.ts), by county borders: all of West Sussex, Surrey and Hampshire, with Brighton and
-// Hove and the Lewes district of East Sussex.
+// The south coast and Kent (./inspectors.ts), by county borders: all of West Sussex, Surrey, Hampshire and Kent, with
+// Brighton and Hove and the Lewes district of East Sussex.
 const SOUTH_COAST = {
-  long: "West Sussex, Surrey, Hampshire and Brighton",
-  short: "the south coast",
+  long: "West Sussex, Surrey, Hampshire, Kent and Brighton",
+  short: "the south coast and Kent",
   cities: "Bognor Regis, Chichester, Worthing, Brighton, Portsmouth, Southampton, Winchester, Guildford, Crawley and Horsham",
 }
 
 const everywhere = {
-  long: `${HENRY.long.replace(" and Warwickshire", ", Warwickshire")}, and on the south coast ${SOUTH_COAST.long}`,
-  short: `${HENRY.short.replace(" and the Midlands", ", the Midlands")} and ${SOUTH_COAST.short}`,
+  long: `${HENRY.long.replace(" and Warwickshire", ", Warwickshire")}, ${SOUTH_COAST.long}`,
+  short: `${HENRY.short.replace(" and the Midlands", ", the Midlands")}, ${SOUTH_COAST.short}`,
   cities: `${HENRY.cities.replace(" and Ipswich", ", Ipswich")}, ${SOUTH_COAST.cities}`,
 }
 

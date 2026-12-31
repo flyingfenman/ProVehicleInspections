@@ -19,8 +19,8 @@ export type LocalInspector = {
 
 export const INSPECTORS: Record<InspectorKey, LocalInspector> = {
   "south-coast": {
-    region: "South coast",
-    summary: "West Sussex, Surrey, Hampshire and Brighton, right up to the London border.",
+    region: "South coast and Kent",
+    summary: "West Sussex, Surrey, Hampshire, Kent and Brighton, right up to the London border.",
     evBattery: false,
   },
 }

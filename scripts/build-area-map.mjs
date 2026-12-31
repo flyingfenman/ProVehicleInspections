@@ -22,10 +22,12 @@ const MAPSHAPER = "mapshaper@0.6.102"
 const ONS =
   "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD,LAD24NM&outSR=4326&f=geojson"
 
-// The south coast (Henry, 31 December 2026: "do it with borders not a circular radius", and close enough to London
-// that it joins). Whole counties, so the edge of what is covered is a real border: West Sussex, Surrey up to the
-// London boundary, and Hampshire with Portsmouth and Southampton. East of West Sussex it is Brighton and Hove and the
-// Lewes district, which have no county page of their own, so they are drawn as covered land without a link.
+// The south coast and Kent (Henry, 31 December 2026: "do it with borders not a circular radius", close enough to
+// London that it joins, then "just do kent too"). Whole counties, so the edge of what is covered is a real border:
+// West Sussex, Surrey up to the London boundary, Hampshire with Portsmouth and Southampton, and Kent with Medway.
+// East of West Sussex it is Brighton and Hove and the Lewes district, which have no county page of their own, so
+// they are drawn as covered land without a link.
+const KENT = [range("E07000", 105, 116), "E06000035"]
 const SOUTH_COAST_COUNTIES = {
   "vehicle-inspection-west-sussex": [range("E07000", 223, 229)],
   "vehicle-inspection-surrey": [range("E07000", 207, 217)],
@@ -55,6 +57,7 @@ const COVERED = {
   "vehicle-inspection-west-midlands": [range("E08000", 25, 31)],
   "vehicle-inspection-warwickshire": [range("E07000", 218, 222)],
   ...SOUTH_COAST_COUNTIES,
+  "vehicle-inspection-kent": KENT,
 }
 
 // Neighbouring counties drawn for context only, no links.
@@ -70,7 +73,6 @@ const CONTEXT = {
   Berkshire: [range("E06000", 36, 41)],
   Wiltshire: ["E06000054", "E06000030"],
   Somerset: ["E06000066", "E06000022", "E06000025"],
-  Kent: [range("E07000", 105, 116), "E06000035"],
   "South Yorkshire": [range("E08000", 16, 19)],
   ...SOUTH_COAST_CONTEXT,
 }
@@ -95,6 +97,7 @@ const LABELS = {
   "vehicle-inspection-surrey": { text: "Surrey", at: [-0.2, 51.26] },
   "vehicle-inspection-hampshire": { text: "Hants", at: [-1.22, 51.12] },
   "vehicle-inspection-west-sussex": { text: "W. Sussex", at: [-0.42, 50.98] },
+  "vehicle-inspection-kent": { text: "Kent", at: [0.78, 51.21] },
 }
 
 // Smaller names for places inside a region that buyers look for by name, drawn in the region's colour.
@@ -133,10 +136,11 @@ const SOUTH_COAST = {
     ...SOUTH_COAST_COUNTIES,
     "vehicle-inspection-london": [range("E09000", 1, 33)],
   },
-  unlinked: SOUTH_COAST_UNLINKED,
+  // Only the western edge of Kent is in this frame, so here it is covered land without a link or a pin. Kent is
+  // whole, with its name, on the main map, and that is the map the Kent page shows.
+  unlinked: { ...SOUTH_COAST_UNLINKED, Kent: KENT },
   context: {
     ...SOUTH_COAST_CONTEXT,
-    Kent: [range("E07000", 105, 116), "E06000035"],
     Berkshire: [range("E06000", 36, 41)],
     Buckinghamshire: ["E06000060"],
     Wiltshire: ["E06000054"],
@@ -147,7 +151,7 @@ const SOUTH_COAST = {
     "vehicle-inspection-hampshire": { text: "Hampshire", at: [-1.13, 51.17] },
     "vehicle-inspection-london": { text: "London", at: [-0.12, 51.43] },
   },
-  minorLabels: [],
+  minorLabels: [{ text: "Kent", at: [0.125, 51.25] }],
   pins: {
     "vehicle-inspection-bognor-regis": { text: "Bognor Regis", at: [-0.6707, 50.7844], side: "below" },
     "vehicle-inspection-chichester": { text: "Chichester", at: [-0.779, 50.8365], side: "above" },
@@ -319,7 +323,7 @@ export type AreaMapShapes = {
   cityPins: Record<string, { text: string; x: number; y: number; side: PinSide; phoneSide?: PinSide }>
 }
 
-/** The south coast at a closer scale: West Sussex, Surrey and Hampshire, with London along the top edge. */
+/** The south coast at a closer scale: West Sussex, Surrey and Hampshire, with London along the top edge and the edge of Kent on the right. */
 export const SOUTH_COAST_MAP: AreaMapShapes = ${JSON.stringify(
   {
     viewBox: { width: WIDTH, height: southCoast.height },
