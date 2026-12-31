@@ -6,7 +6,7 @@ Pro Vehicle Inspections is run by Henry. Open Monday to Friday 08:00 to 18:00, S
 
 ## Services
 
-- [Vehicle inspections](https://www.provehicleinspections.com/): Standard (£249.99, 160-point) and Premium (£299.99, 260-point) pre-purchase inspections with diagnostics, road test, history check, video review, photo evidence, same-day report and personal buying guidance.
+- [Vehicle inspections](https://www.provehicleinspections.com/): Standard (£249.99, 160-point) and Premium (£299.99, 260-point) pre-purchase inspections with diagnostics, road test, history check, video review, photo evidence, report within 24 hours and personal buying guidance.
 - [Mechanical inspection](https://www.provehicleinspections.com/mechanical-inspection): £499.99 independent, unbiased report on a fault after garage work (such as a part failing soon after a cambelt change) or after buying a car from a dealer. Full diagnostic scan with live data, photos and video, a written report on the findings and likely cause, and a signed statement of truth for a Small Claims case. The engine is left sealed so the evidence is undisturbed, and we do not attend court.
 - [What we inspect](https://www.provehicleinspections.com/what-we-inspect): the full 260-point Premium checklist.
 - [EV and hybrid battery health check](https://www.provehicleinspections.com/ev-battery-health-check): CARA Approved Autel State of Health report for compatible electric and plug-in hybrid cars, £149.99 on its own or £49.99 with an inspection.
@@ -25,7 +25,7 @@ Each answered in full at https://www.provehicleinspections.com/guides/what-to-as
 - Paint depth: readings on suitable panels in the Premium inspection.
 - Live data: read in the Premium inspection, where the car provides it.
 - What is not done: nothing is taken apart. The engine and gearbox stay sealed and no trim is removed.
-- The report: sent the same day with a video review and photos, and then Henry goes through it with the buyer. A real Premium report is at https://www.provehicleinspections.com/sample-report
+- The report: sent within 24 hours with a video review and photos, and then Henry goes through it with the buyer. A real Premium report is at https://www.provehicleinspections.com/sample-report
 - The buyer does not need to be there. We arrange the visit with the dealer or the private seller.
 - Price: Standard £249.99, Premium £299.99, and the EV battery report £49.99 with an inspection or £149.99 on its own, with no call-out or mileage charge.
 

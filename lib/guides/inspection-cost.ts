@@ -59,7 +59,7 @@ export const inspectionCost: Guide = {
     { type: "h2", text: "What £249.99 and £299.99 buy here" },
     {
       type: "p",
-      text: "The [Standard inspection](/book) is 160 points: the engine, gearbox, brakes, steering, suspension and tyres, a full diagnostic scan of every module, the history check, a road test, and a same-day report with video and photos. The [Premium](/book?package=premium) is 260 points and adds paint depth readings, a deeper look at the bodywork, an extended road test, repair cost guidance, seller and V5C checks and searches of salvage auctions and previous adverts. Both take place at the car, wherever it is for sale.",
+      text: "The [Standard inspection](/book) is 160 points: the engine, gearbox, brakes, steering, suspension and tyres, a full diagnostic scan of every module, the history check, a road test, and a report within 24 hours with video and photos. The [Premium](/book?package=premium) is 260 points and adds paint depth readings, a deeper look at the bodywork, an extended road test, repair cost guidance, seller and V5C checks and searches of salvage auctions and previous adverts. Both take place at the car, wherever it is for sale.",
     },
     {
       type: "note",

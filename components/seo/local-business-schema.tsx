@@ -44,7 +44,7 @@ const localBusinessSchema = {
         "@type": "Service",
         name: "Standard Pre-Purchase Vehicle Inspection",
         serviceType: "Pre-purchase vehicle inspection",
-        description: "In-depth 160-point mechanical and condition inspection with diagnostics, road test, history check, video review, photo evidence, same-day report and buying guidance.",
+        description: "In-depth 160-point mechanical and condition inspection with diagnostics, road test, history check, video review, photo evidence, report within 24 hours and buying guidance.",
       },
       price: "249.99",
       priceCurrency: "GBP",

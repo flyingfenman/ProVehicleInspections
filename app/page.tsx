@@ -14,7 +14,7 @@ import { Reviews } from "@/components/vehicle-inspections/sections/reviews"
 export const metadata: Metadata = {
   title: "Pre-Purchase Car Inspection Service | Pro Vehicle Inspections",
   description:
-    "Independent mobile pre-purchase car inspections from £249.99. We come to the car: full diagnostics, road test, history check and a same-day video report across London, Essex, East Anglia and the Midlands.",
+    "Independent mobile pre-purchase car inspections from £249.99. We come to the car: full diagnostics, road test, history check and a video report within 24 hours across London, Essex, East Anglia and the Midlands.",
   alternates: {
     canonical: "/",
   },

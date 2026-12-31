@@ -9,7 +9,7 @@ export const aaVsRac: Guide = {
   published: "2026-10-19",
   updated: "2026-10-19",
   answer:
-    "The AA and RAC give you a national name, a booking line and coverage almost anywhere in Great Britain, at from £110 to £290 depending on the car, with no history check and a report in two to four working days from the AA or by 7pm the same day from the RAC. An independent gives you one named inspector, a fixed price, usually a history check and a diagnostic scan included, and a report the same day. For a car near us, the independent is the better inspection; for a car in Aberdeen, book the AA or RAC.",
+    "The AA and RAC give you a national name, a booking line and coverage almost anywhere in Great Britain, at from £110 to £290 depending on the car, with no history check and a report in two to four working days from the AA or by 7pm the same day from the RAC. An independent gives you one named inspector, a fixed price, usually a history check and a diagnostic scan included, and a report within 24 hours. For a car near us, the independent is the better inspection; for a car in Aberdeen, book the AA or RAC.",
   blocks: [
     { type: "h2", text: "Side by side" },
     {
@@ -25,8 +25,8 @@ export const aaVsRac: Guide = {
         ["Paint depth", "Not stated", "Not stated", "Premium"],
         ["EV battery State of Health", "Not offered. Advanced lists a Digital Battery Test without saying which battery.", "Not offered", "Yes: CARA Approved Autel test, £149.99 alone or £49.99 added"],
         ["Who turns up", "An AA engineer or a third party working on its behalf (terms, clause 3.1)", "The terms do not say whether inspectors are RAC employees", "Henry, every time"],
-        ["When", "Aims to inspect within 2 to 4 working days of booking; weekdays 8:30 to 5", "Usually within 48 hours; verbal report by 7pm that day", "Usually within a day or two; report the same day"],
-        ["Report", "Emailed; engineer talks it through by phone", "Emailed; verbal summary on Comprehensive and Advanced, none on Basic", "Same-day written report with video and photos, and a call"],
+        ["When", "Aims to inspect within 2 to 4 working days of booking; weekdays 8:30 to 5", "Usually within 48 hours; verbal report by 7pm that day", "Usually within a day or two; report within 24 hours"],
+        ["Report", "Emailed; engineer talks it through by phone", "Emailed; verbal summary on Comprehensive and Advanced, none on Basic", "Written report within 24 hours with video and photos, and a call"],
         ["Coverage", "England, most of Scotland and Wales; not Northern Ireland or islands", "Great Britain", "London, Essex, Hertfordshire, East Anglia and the Midlands"],
       ],
     },

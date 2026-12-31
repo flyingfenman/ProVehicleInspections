@@ -66,7 +66,7 @@ export const worthIt: Guide = {
     },
     {
       type: "note",
-      text: "[Book a Standard inspection](/book) for £249.99 or [a Premium](/book?package=premium) for £299.99. We come to the car, and the report is with you the same day.",
+      text: "[Book a Standard inspection](/book) for £249.99 or [a Premium](/book?package=premium) for £299.99. We come to the car, and the report is with you within 24 hours.",
     },
   ],
   faqs: [

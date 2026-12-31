@@ -156,7 +156,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 I inspect used cars for people buying in {area.name}. I come to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and I check it properly before you pay for it.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I scan every module with my diagnostic tablet, go over the body, tyres and interior, and take it for a road test. You get a video of me walking round the car explaining what I found, plus photos and a written report, the same day. Then we go through it together.
+                I scan every module with my diagnostic tablet, go over the body, tyres and interior, and take it for a road test. You get a video of me walking round the car explaining what I found, plus photos and a written report within 24 hours. Then we go through it together.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
                 I don&apos;t work for the seller and I get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
@@ -203,7 +203,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                   "Body, tyres and interior checks",
                   "Powertrain-specific checks for petrol, diesel, hybrid or EV",
                   "Video review of the car",
-                  "Photos and a written report the same day",
+                  "Photos and a written report within 24 hours",
                   "We go through the findings together",
                   "No call-out or mileage charge: the price is the price",
                 ].map((item) => (
@@ -296,7 +296,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 ["1", "Choose a package and appointment", "Book online, pick a time and tell me where the car is."],
                 ["2", "I come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],
                 ["3", "I inspect it and drive it", "The physical checks, the diagnostic scan, the history check and a road test, and I film the video at the car."],
-                ["4", "Understand before you decide", "You get the video, photos and report the same day, and we go through what I found so you can decide."],
+                ["4", "Understand before you decide", "You get the video, photos and report within 24 hours, and we go through what I found so you can decide."],
               ].map(([number, title, text]) => (
                 <div key={number} className="flex gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{number}</span>

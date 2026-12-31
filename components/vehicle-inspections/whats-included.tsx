@@ -13,7 +13,7 @@ export const IN_BOTH: Item[] = [
   { label: "Engine, gearbox, brakes, steering, suspension and tyres" },
   { label: "Electric and hybrid fault checks", note: "High-voltage, charging and battery-management systems, where supported" },
   { label: "Road test", note: "Extended in Premium" },
-  { label: "Video review, photos and a same-day report" },
+  { label: "Video review, photos and a report within 24 hours" },
   { label: "Personal call and buying advice" },
 ]
 

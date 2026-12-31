@@ -112,7 +112,7 @@ export const questionsToAsk: Guide = {
       type: "qa",
       question: "When do I get the report?",
       answer:
-        "The same day. You get a video of the car with the findings explained, the photos and a written report, and then Henry goes through it with you.",
+        "Within 24 hours. You get a video of the car with the findings explained, the photos and a written report, and then Henry goes through it with you.",
     },
     {
       type: "qa",
