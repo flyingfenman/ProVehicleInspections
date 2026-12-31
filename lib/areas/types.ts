@@ -6,6 +6,9 @@
 
 export type AreaFaq = { question: string; answer: string }
 
+/** A group of areas where a local inspector attends the car instead of Henry. Details in ./inspectors.ts. */
+export type InspectorKey = "south-coast"
+
 export type Area = {
   /** URL path without the leading slash, e.g. "vehicle-inspection-luton". */
   slug: string
@@ -25,4 +28,9 @@ export type Area = {
   related: string[]
   /** ISO date the page content was last checked, for the sitemap and the "last checked" line. */
   updated: string
+  /**
+   * Set where a local inspector attends the car and Henry writes the report, so the page must not say Henry will be
+   * at the car. The area pages switch to the wording for that inspector and the area is listed and mapped with its group.
+   */
+  inspector?: InspectorKey
 }

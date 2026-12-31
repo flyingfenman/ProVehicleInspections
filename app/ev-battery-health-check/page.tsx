@@ -4,7 +4,7 @@ import Link from "next/link"
 import { BatteryCharging, BadgeCheck, Gauge, FileCheck2, MapPin, ShieldCheck, ArrowRight, Info, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EvHubLinks } from "@/components/ev/ev-hub-links"
-import { AREA_SERVED } from "@/lib/areas"
+import { EV_AREA_SERVED } from "@/lib/areas"
 import { SERVICE_AREA } from "@/lib/areas/service-area"
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ const serviceSchema = {
     url: "https://www.provehicleinspections.com",
     telephone: "+441992245660",
   },
-  areaServed: AREA_SERVED,
+  areaServed: EV_AREA_SERVED,
   offers: [
     {
       "@type": "Offer",
@@ -158,7 +158,7 @@ export default function EvBatteryHealthCheckPage() {
               </Button>
             </div>
             <p className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="w-4 h-4 text-primary" /> {SERVICE_AREA.short}, wherever the car is for sale
+              <MapPin className="w-4 h-4 text-primary" /> {SERVICE_AREA.evShort}, wherever the car is for sale
             </p>
           </div>
         </div>

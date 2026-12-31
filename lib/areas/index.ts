@@ -22,10 +22,26 @@ import { leicestershire } from "./leicestershire"
 import { bedfordshire } from "./bedfordshire"
 import { westMidlands } from "./west-midlands"
 import { warwickshire } from "./warwickshire"
+import { bognorRegis } from "./bognor-regis"
+import { chichester } from "./chichester"
+import { worthing } from "./worthing"
+import { brighton } from "./brighton"
+import { portsmouth } from "./portsmouth"
+import { southampton } from "./southampton"
+import { winchester } from "./winchester"
+import { guildford } from "./guildford"
+import { crawley } from "./crawley"
+import { horsham } from "./horsham"
+import { westSussex } from "./west-sussex"
+import { INSPECTORS } from "./inspectors"
+import type { InspectorKey } from "./types"
 
-export type { Area, AreaFaq } from "./types"
+export type { Area, AreaFaq, InspectorKey } from "./types"
+export { INSPECTORS, inspectorFor, type LocalInspector } from "./inspectors"
 
-// Cities first, then counties, in the order they are listed on the site.
+// Cities first, then counties, in the order they are listed on the site. The south coast follows as a group of its
+// own: a local inspector based in Bognor Regis attends those cars (see ./inspectors.ts), and every place in the group
+// is inside 40 miles of Bognor Regis, measured in a straight line from OS Open Names on 31 December 2026.
 export const areas: Area[] = [
   london,
   essex,
@@ -50,10 +66,31 @@ export const areas: Area[] = [
   bedfordshire,
   westMidlands,
   warwickshire,
+  bognorRegis,
+  chichester,
+  worthing,
+  brighton,
+  portsmouth,
+  southampton,
+  winchester,
+  guildford,
+  crawley,
+  horsham,
+  westSussex,
 ]
 
 export const cityAreas = areas.filter((area) => area.kind === "city")
 export const countyAreas = areas.filter((area) => area.kind === "county")
+
+// The same lists split by who attends the car, for the home page: Henry's own cities and counties, then one group
+// per local inspector, cities before counties.
+export const henryCityAreas = cityAreas.filter((area) => !area.inspector)
+export const henryCountyAreas = countyAreas.filter((area) => !area.inspector)
+export const inspectorGroups = (Object.keys(INSPECTORS) as InspectorKey[]).map((key) => ({
+  key,
+  ...INSPECTORS[key],
+  areas: areas.filter((area) => area.inspector === key),
+}))
 
 export function getArea(slug: string) {
   return areas.find((area) => area.slug === slug)
@@ -73,7 +110,18 @@ export const AREA_SERVED = [
   ...cityAreas.map((area) => ({ "@type": "City", name: area.name })),
 ]
 
+// The same list for the EV battery check, which leaves out an inspector's areas until he offers the battery test.
+const offersEvBattery = (area: Area) => !area.inspector || INSPECTORS[area.inspector].evBattery
+export const EV_AREA_SERVED = [
+  ...countyAreas.filter(offersEvBattery).map((area) => ({ "@type": "AdministrativeArea", name: area.name })),
+  { "@type": "AdministrativeArea", name: "Rutland" },
+  ...cityAreas.filter(offersEvBattery).map((area) => ({ "@type": "City", name: area.name })),
+]
+
 /** Meta description, under 160 characters for every area. */
 export function areaDescription(area: Area) {
+  // Where a local inspector attends the car, the description must not say Henry comes, and the report is promised
+  // within 24 hours.
+  if (area.inspector) return `We come to the car anywhere in ${area.name}: diagnostics, road test, history check and a written report within 24 hours. From £249.99, no mileage charge.`
   return `Henry comes to the car anywhere in ${area.name}: diagnostics, road test, history check and a same-day video report. From £249.99, no mileage charge.`
 }

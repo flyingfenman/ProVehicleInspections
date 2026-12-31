@@ -5,13 +5,14 @@ import { AreaMap } from "@/components/vehicle-inspections/area-map"
 import { Reviews } from "@/components/vehicle-inspections/sections/reviews"
 import { WhatWeCheck } from "@/components/vehicle-inspections/sections/what-we-check"
 import { WhatsIncluded } from "@/components/vehicle-inspections/whats-included"
-import { areaPath, areas, type Area } from "@/lib/areas"
+import { areaPath, areas, inspectorFor, type Area, type LocalInspector } from "@/lib/areas"
 import { inspectionPhotos } from "@/lib/inspection-photos"
 import {
   ArrowRight,
   BatteryCharging,
   Check,
   ChevronDown,
+  ClipboardList,
   FileText,
   MapPin,
   Route,
@@ -56,13 +57,56 @@ function areaFaqs(name: string) {
   ]
 }
 
+// The answers for an area a local inspector covers (lib/areas/inspectors.ts). Still Henry talking, because he takes
+// the booking, writes the report and goes through it with the buyer, but nothing here says he will be at the car.
+// What is said about the inspector is only what he has told Henry in writing: a qualified mobile mechanic with public
+// liability insurance. Do not copy Henry's own qualifications or insurance across to him.
+function inspectorAreaFaqs(name: string, inspector: LocalInspector) {
+  return [
+    {
+      question: `Do you charge extra to come out to ${name}?`,
+      answer: inspector.evBattery
+        ? `No. It's the same price anywhere in ${name}: £249.99 for a Standard inspection, £299.99 for Premium, and £49.99 on top if you want the EV battery health check. No mileage or call-out charge.`
+        : `No. It's the same price anywhere in ${name}: £249.99 for a Standard inspection and £299.99 for Premium. No mileage or call-out charge.`,
+    },
+    {
+      question: `Who inspects the car in ${name}?`,
+      answer: `My south coast inspector, a qualified mobile mechanic based in ${inspector.base} who carries public liability insurance. He works through my checklist at the car and photographs every point in our inspection app. I'm Henry, I own Pro Vehicle Inspections, and I write your report and go through it with you.`,
+    },
+    {
+      question: "Can you inspect a car at a dealer?",
+      answer:
+        "Yes. Tell the dealer an independent inspector is coming and I'll sort the time out with them. The car is inspected on their site and road tested where they allow it.",
+    },
+    {
+      question: "What about a private seller's driveway?",
+      answer:
+        "Yes. Ask the seller to have the keys, the V5C and any service history ready, and somewhere level to park. If you give me their number I can arrange it with them myself.",
+    },
+    {
+      question: "Do I need to be there?",
+      answer:
+        "No. Most people aren't. The car is inspected with the seller or dealer, I send you the video, photos and report within 24 hours, and then we go through it together.",
+    },
+    {
+      question: "Will you tell me whether to buy it?",
+      answer:
+        "I'll tell you what was found, what matters, what doesn't, and roughly what it'll cost to put right. The decision is yours, but you'll get my honest view. We get nothing from the sale either way.",
+    },
+  ]
+}
+
 function formatUpdated(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
 }
 
 export function LocalInspectionPage({ area }: { area: Area }) {
   const url = `${SITE_URL}${areaPath(area)}`
-  const faqs = areaFaqs(area.name)
+  // Set where a local inspector attends the car instead of Henry: the wording below changes so it never says Henry
+  // will be at the car, the report is promised within 24 hours, and the EV battery check shows only if he offers it.
+  const inspector = inspectorFor(area)
+  const ev = inspector ? inspector.evBattery : true
+  const faqs = inspector ? inspectorAreaFaqs(area.name, inspector) : areaFaqs(area.name)
   const related = area.related.map((slug) => areas.find((other) => other.slug === slug)).filter((other): other is Area => Boolean(other))
 
   const structuredData = [
@@ -77,7 +121,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
       offers: [
         { "@type": "Offer", name: "Standard Inspection", price: "249.99", priceCurrency: "GBP" },
         { "@type": "Offer", name: "Premium Inspection", price: "299.99", priceCurrency: "GBP" },
-        { "@type": "Offer", name: "EV Battery Health Check", price: "149.99", priceCurrency: "GBP" },
+        ...(ev ? [{ "@type": "Offer", name: "EV Battery Health Check", price: "149.99", priceCurrency: "GBP" }] : []),
       ],
     },
     {
@@ -110,13 +154,16 @@ export function LocalInspectionPage({ area }: { area: Area }) {
               Vehicle inspections
             </Link>
             <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{area.h1}</h1>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">Buying a used car in {area.name}? I&apos;ll come to the car, go over it properly and tell you straight what I find, before you hand any money over.
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              {inspector
+                ? `Buying a used car in ${area.name}? We come to the car, go over it properly and tell you straight what we find, before you hand any money over.`
+                : `Buying a used car in ${area.name}? I'll come to the car, go over it properly and tell you straight what I find, before you hand any money over.`}
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold">
               <span className="rounded-full border bg-white px-4 py-2">Standard £249.99</span>
               <span className="rounded-full border bg-white px-4 py-2">Premium £299.99</span>
-              <span className="rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-primary">EV battery check £149.99</span>
+              {ev && <span className="rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-primary">EV battery check £149.99</span>}
             </div>
             <p className="mx-auto mt-4 inline-flex max-w-2xl items-center gap-2 text-sm font-semibold text-muted-foreground">
               <Route className="h-4 w-4 shrink-0 text-primary" /> Same price anywhere in {area.name}, no mileage charge
@@ -151,18 +198,35 @@ export function LocalInspectionPage({ area }: { area: Area }) {
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-bold text-primary">
                 <MapPin className="h-4 w-4" /> Mobile inspections in {area.name}
               </div>
-              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. I&apos;ll be the one looking at the car.</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I inspect used cars for people buying in {area.name}. I come to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and I check it properly before you pay for it.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I scan every module with my diagnostic tablet, go over the body, tyres and interior, and take it for a road test. You get a video of me walking round the car explaining what I found, plus photos and a written report, the same day. Then we go through it together.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I don&apos;t work for the seller and I get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
-              </p>
+              {inspector ? (
+                <>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. A local mechanic inspects the car and I write your report.</h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I run {BRAND}. Cars in {area.name} are inspected by my south coast inspector, a qualified mobile mechanic based {area.name === inspector.base ? "here in the town" : `in ${inspector.base}`}. He comes to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and checks it properly before you pay for it.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    He scans every module with Autel diagnostic equipment, goes over the body, tyres and interior, and takes the car for a road test. He works through my checklist point by point and photographs each one in our inspection app, so nothing gets missed.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I write your report from his photos, scan results and notes, and you have it within 24 hours with the video and photos. Then I go through it with you myself. Neither of us works for the seller and we get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. I&apos;ll be the one looking at the car.</h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I inspect used cars for people buying in {area.name}. I come to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and I check it properly before you pay for it.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I scan every module with my diagnostic tablet, go over the body, tyres and interior, and take it for a road test. You get a video of me walking round the car explaining what I found, plus photos and a written report, the same day. Then we go through it together.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I don&apos;t work for the seller and I get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
+                  </p>
+                </>
+              )}
 
-              <p className="mt-6 text-sm font-semibold">Places I cover in and around {area.name}</p>
+              <p className="mt-6 text-sm font-semibold">Places {inspector ? "we" : "I"} cover in and around {area.name}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {area.nearby.map((place) => (
                   <span key={place} className="rounded-full border border-border bg-slate-50 px-3 py-1.5 text-sm font-medium">
@@ -203,7 +267,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                   "Body, tyres and interior checks",
                   "Powertrain-specific checks for petrol, diesel, hybrid or EV",
                   "Video review of the car",
-                  "Photos and a written report the same day",
+                  inspector ? "Photos and a written report within 24 hours" : "Photos and a written report the same day",
                   "We go through the findings together",
                   "No call-out or mileage charge: the price is the price",
                 ].map((item) => (
@@ -218,7 +282,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
         </div>
       </section>
 
-      <WhatWeCheck eyebrow="What's covered" title={`What I check on a car in ${area.name}`} className="bg-white" />
+      <WhatWeCheck eyebrow="What's covered" title={`What ${inspector ? "we" : "I"} check on a car in ${area.name}`} className="bg-white" />
 
       <section className="bg-slate-50 py-10 sm:py-14">
         <div className="container mx-auto px-4">
@@ -254,7 +318,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
               </div>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-primary/20 bg-primary/5 p-5">
+            {ev && <div className="mt-4 rounded-2xl border border-primary/20 bg-primary/5 p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex gap-3">
                   <BatteryCharging className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
@@ -272,7 +336,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                   </Link>
                 </div>
               </div>
-            </div>
+            </div>}
 
             <details className="group mt-4 overflow-hidden rounded-2xl border border-border bg-white">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold text-primary [&::-webkit-details-marker]:hidden">
@@ -280,7 +344,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
               </summary>
               <div className="border-t border-border bg-slate-50 p-3 sm:p-4">
-                <WhatsIncluded />
+                <WhatsIncluded place={inspector ? area.name : undefined} within24={Boolean(inspector)} ev={ev} />
               </div>
             </details>
           </div>
@@ -294,9 +358,17 @@ export function LocalInspectionPage({ area }: { area: Area }) {
             <div className="mt-7 space-y-3">
               {[
                 ["1", "Choose a package and appointment", "Book online, pick a time and tell me where the car is."],
-                ["2", "I come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],
-                ["3", "I inspect it and drive it", "The physical checks, the diagnostic scan, the history check and a road test, and I film the video at the car."],
-                ["4", "Understand before you decide", "You get the video, photos and report the same day, and we go through what I found so you can decide."],
+                ...(inspector
+                  ? [
+                      ["2", "We come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],
+                      ["3", "The car is inspected and driven", "The physical checks, the diagnostic scan, the history check and a road test, with every point photographed at the car."],
+                      ["4", "Understand before you decide", "You get the video, photos and report within 24 hours, and I go through what was found so you can decide."],
+                    ]
+                  : [
+                      ["2", "I come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],
+                      ["3", "I inspect it and drive it", "The physical checks, the diagnostic scan, the history check and a road test, and I film the video at the car."],
+                      ["4", "Understand before you decide", "You get the video, photos and report the same day, and we go through what I found so you can decide."],
+                    ]),
               ].map(([number, title, text]) => (
                 <div key={number} className="flex gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{number}</span>
@@ -332,12 +404,21 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 <span className="mt-4 inline-flex items-center font-bold text-primary">View sample report <ArrowRight className="ml-2 h-4 w-4" /></span>
               </Link>
 
-              <Link href="/ev-battery-health-check" className="group rounded-3xl border bg-white p-6 shadow-sm transition hover:shadow-md">
-                <BatteryCharging className="h-7 w-7 text-primary" />
-                <h2 className="mt-4 text-xl font-bold">EV battery health checks</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">What the State of Health assessment checks on compatible electric and plug-in hybrid cars.</p>
-                <span className="mt-4 inline-flex items-center font-bold text-primary">EV battery health <ArrowRight className="ml-2 h-4 w-4" /></span>
-              </Link>
+              {ev ? (
+                <Link href="/ev-battery-health-check" className="group rounded-3xl border bg-white p-6 shadow-sm transition hover:shadow-md">
+                  <BatteryCharging className="h-7 w-7 text-primary" />
+                  <h2 className="mt-4 text-xl font-bold">EV battery health checks</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">What the State of Health assessment checks on compatible electric and plug-in hybrid cars.</p>
+                  <span className="mt-4 inline-flex items-center font-bold text-primary">EV battery health <ArrowRight className="ml-2 h-4 w-4" /></span>
+                </Link>
+              ) : (
+                <Link href="/what-we-inspect" className="group rounded-3xl border bg-white p-6 shadow-sm transition hover:shadow-md">
+                  <ClipboardList className="h-7 w-7 text-primary" />
+                  <h2 className="mt-4 text-xl font-bold">Every point we inspect</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The full checklist, point by point, so you can see what Standard and Premium cover.</p>
+                  <span className="mt-4 inline-flex items-center font-bold text-primary">What we inspect <ArrowRight className="ml-2 h-4 w-4" /></span>
+                </Link>
+              )}
             </div>
 
             <h2 className="mt-10 text-3xl font-bold">Questions people ask me</h2>

@@ -4,8 +4,8 @@ import { AreaMap } from "@/components/vehicle-inspections/area-map"
 import { MECHANICAL_DEALER_JOBS, MECHANICAL_JOBS } from "@/components/vehicle-inspections/sections/pricing"
 import { Reviews } from "@/components/vehicle-inspections/sections/reviews"
 import { SITE } from "@/components/vehicle-inspections/sections/site"
-import { areaPath, areas, type Area } from "@/lib/areas"
-import { inPlace, MECHANICAL_AREAS_UPDATED, mechanicalAreaH1, mechanicalAreaPath } from "@/lib/areas/mechanical"
+import { areaPath, areas, inspectorFor, type Area } from "@/lib/areas"
+import { inPlace, mechanicalAreaH1, mechanicalAreaPath, mechanicalAreaUpdated } from "@/lib/areas/mechanical"
 import { inspectionPhotos } from "@/lib/inspection-photos"
 import { ArrowRight, CarFront, Check, ChevronDown, Lock, MapPin, MessageCircle, Route, ShieldCheck, Wrench } from "lucide-react"
 
@@ -38,8 +38,64 @@ const INCLUDED = [
   "No call-out or mileage charge: the price is the price",
 ]
 
-// The same answers on every mechanical area page, in Henry's words, with the place name filled in.
-function mechanicalAreaFaqs(place: string) {
+// The same list where a local inspector attends the car (lib/areas/inspectors.ts): Henry still writes the report and
+// goes through it, so only the lines about who is at the car change.
+const INCLUDED_INSPECTOR = [
+  "Independent and unbiased: we work for neither side",
+  "Full Autel diagnostic scan of every module",
+  "Fault codes with their freeze-frame data",
+  "Live data read with the engine running",
+  "In-depth photos and video of the fault and any work done",
+  "Written report with the findings and the most likely cause",
+  "Signed statement of truth",
+  "I go through the report with you and answer your questions",
+  "No call-out or mileage charge: the price is the price",
+]
+
+// The same answers on every mechanical area page, in Henry's words, with the place name filled in. With
+// `inspectorBase` set (the town a local inspector works from), the answers about who is at the car say so and never
+// say Henry comes to the car himself.
+function mechanicalAreaFaqs(place: string, inspectorBase?: string) {
+  if (inspectorBase) {
+    return [
+      {
+        question: `How much is a mechanical inspection in ${place}?`,
+        answer: `£499.99, paid when you book. It's the same price anywhere in ${place}, with no mileage or call-out charge.`,
+      },
+      {
+        question: `Who inspects the car in ${place}?`,
+        answer: `My south coast inspector, a qualified mobile mechanic based in ${inspectorBase}. I speak to you first so he knows exactly what to look for, and I write the report from what he records at the car. I'm Henry and I own Pro Vehicle Inspections.`,
+      },
+      {
+        question: "Where does the car need to be?",
+        answer: `Wherever it is in ${place}. Put the postcode or address where the car will be on the booking form and we come to it there.`,
+      },
+      {
+        question: "Can you tell if the fault was there when I bought the car?",
+        answer:
+          "I can't promise that before the car has been seen. The report sets out what the car has stored, what the live data shows and what can be seen, with my opinion on the most likely cause. If the evidence doesn't show when it started, the report says so.",
+      },
+      {
+        question: "Will you take the engine apart?",
+        answer:
+          "No. We leave the engine sealed so nobody can say the evidence was disturbed. The report covers what the diagnostics, the live data and the photos show, and if something needs opening up to confirm it, the report says exactly what to look for.",
+      },
+      {
+        question: "Will the report say the garage or dealer is at fault?",
+        answer:
+          "It sets out what was found and my opinion on the most likely cause. We work for neither side, so it says what the evidence shows, whichever way that goes.",
+      },
+      {
+        question: "Can I use the report in a Small Claims case?",
+        answer:
+          "Yes. It comes with a signed statement of truth to go with your claim if the garage or dealer won't put it right. We don't attend court hearings.",
+      },
+      {
+        question: `I'm buying a car in ${place}. Is this the right inspection?`,
+        answer: `No. This one is for a car you already own that has a problem. If you're buying a used car in ${place}, book a Standard (£249.99) or Premium (£299.99) pre-purchase inspection instead.`,
+      },
+    ]
+  }
   return [
     {
       question: `How much is a mechanical inspection in ${place}?`,
@@ -84,7 +140,10 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
   const place = inPlace(area)
   const h1 = mechanicalAreaH1(area)
   const url = `${SITE_URL}${mechanicalAreaPath(area)}`
-  const faqs = mechanicalAreaFaqs(place)
+  // Set where a local inspector attends the car instead of Henry: the wording below changes so it never says Henry
+  // does the inspection himself.
+  const inspector = inspectorFor(area)
+  const faqs = mechanicalAreaFaqs(place, inspector?.base)
   const related = area.related.map((slug) => areas.find((other) => other.slug === slug)).filter((other): other is Area => Boolean(other))
   const whatsappHref = `${SITE.whatsapp}?text=${encodeURIComponent(`Hi, I'd like a mechanical inspection in ${place}. What has happened with the car: `)}`
 
@@ -139,7 +198,9 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
             </Link>
             <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{h1}</h1>
             <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Something gone wrong with your car in {place} after garage work, or soon after you bought it from a dealer? I work for neither side. I come to the car, run in-depth diagnostics and write up what the evidence shows.
+              {inspector
+                ? `Something gone wrong with your car in ${place} after garage work, or soon after you bought it from a dealer? We work for neither side. We come to the car, run in-depth diagnostics and write up what the evidence shows.`
+                : `Something gone wrong with your car in ${place} after garage work, or soon after you bought it from a dealer? I work for neither side. I come to the car, run in-depth diagnostics and write up what the evidence shows.`}
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold">
@@ -182,18 +243,35 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-bold text-primary">
                 <MapPin className="h-4 w-4" /> Mechanical inspections in {place}
               </div>
-              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. I do every mechanical inspection myself.</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                When a repair goes wrong, or a fault shows up soon after you buy a car, it often comes down to your word against the garage&apos;s or the dealer&apos;s. I work for neither side. I come to the car wherever it is in {place} and record what it shows.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I run in-depth diagnostics on every system with my Autel tablet, read the fault codes with their freeze-frame data, record live data with the engine running, and take in-depth photos and video of the fault and of any work that was done.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                It all goes into a written report with my findings and my opinion on the most likely cause, with a signed statement of truth. It says what the evidence shows, whichever way that goes.
-              </p>
+              {inspector ? (
+                <>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. A local mechanic records the evidence and I write your report.</h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    When a repair goes wrong, or a fault shows up soon after you buy a car, it often comes down to your word against the garage&apos;s or the dealer&apos;s. We work for neither side. I speak to you first, so I know what has happened and what needs looking at.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    My south coast inspector, a qualified mobile mechanic based {area.name === inspector.base ? "here in the town" : `in ${inspector.base}`}, then comes to the car wherever it is in {place}. He runs in-depth diagnostics on every system with Autel equipment, reads the fault codes with their freeze-frame data, records live data with the engine running, and takes in-depth photos and video of the fault and of any work that was done.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I write it all up in a report with the findings and my opinion on the most likely cause, with a signed statement of truth. It says what the evidence shows, whichever way that goes.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. I do every mechanical inspection myself.</h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    When a repair goes wrong, or a fault shows up soon after you buy a car, it often comes down to your word against the garage&apos;s or the dealer&apos;s. I work for neither side. I come to the car wherever it is in {place} and record what it shows.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I run in-depth diagnostics on every system with my Autel tablet, read the fault codes with their freeze-frame data, record live data with the engine running, and take in-depth photos and video of the fault and of any work that was done.
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    It all goes into a written report with my findings and my opinion on the most likely cause, with a signed statement of truth. It says what the evidence shows, whichever way that goes.
+                  </p>
+                </>
+              )}
 
-              <p className="mt-6 text-sm font-semibold">Places I cover in and around {area.name}</p>
+              <p className="mt-6 text-sm font-semibold">Places {inspector ? "we" : "I"} cover in and around {area.name}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {area.nearby.map((town) => (
                   <span key={town} className="rounded-full border border-border bg-slate-50 px-3 py-1.5 text-sm font-medium">
@@ -229,7 +307,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
             <div className="rounded-3xl border border-border bg-white p-5 sm:p-6">
               <h2 className="text-xl font-bold">What you get for £499.99</h2>
               <div className="mt-4 space-y-3 text-sm">
-                {INCLUDED.map((item) => (
+                {(inspector ? INCLUDED_INSPECTOR : INCLUDED).map((item) => (
                   <div key={item} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span>{item}</span>
@@ -284,7 +362,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 <p className="mt-2 text-4xl font-bold">£499.99</p>
                 <p className="mt-2 font-semibold">Independent, unbiased fault report</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  In-depth diagnostics, live data, photos and video, written up with my findings and the most likely cause, and a signed statement of truth to go with it.
+                  In-depth diagnostics, live data, photos and video, written up with {inspector ? "the" : "my"} findings and the most likely cause, and a signed statement of truth to go with it.
                 </p>
                 <Link href={BOOK_HREF} className="mt-4 inline-flex min-h-11 items-center font-bold text-primary hover:underline">
                   Book Mechanical <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -295,7 +373,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 <Lock className="h-6 w-6 text-primary" />
                 <h3 className="mt-3 text-xl font-bold">The engine stays sealed</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  I leave the engine sealed so nobody can say the evidence was disturbed. The report covers what the diagnostics, the live data and the photos show. If something needs opening up to confirm it, the report says exactly what to look for.
+                  {inspector ? "We leave" : "I leave"} the engine sealed so nobody can say the evidence was disturbed. The report covers what the diagnostics, the live data and the photos show. If something needs opening up to confirm it, the report says exactly what to look for.
                 </p>
               </div>
             </div>
@@ -324,9 +402,9 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
             <div className="mt-7 space-y-3">
               {[
                 ["1", "Book and tell me what happened", "Pick a time and pay online. The form asks which garage or dealer is involved and what has happened, so I know what to look for."],
-                ["2", "I come to the car", `Wherever it is in ${place}, for the same price.`],
+                ["2", inspector ? "We come to the car" : "I come to the car", `Wherever it is in ${place}, for the same price.`],
                 ["3", "Diagnostics, live data, photos and video", "A full scan of every module, live data with the engine running, and photos and video of the fault and any work that was done."],
-                ["4", "Your written report", "My findings and the most likely cause, laid out so a garage, a dealer or a judge can follow it. Then I go through it with you."],
+                ["4", "Your written report", `${inspector ? "The" : "My"} findings and the most likely cause, laid out so a garage, a dealer or a judge can follow it. Then I go through it with you.`],
               ].map(([number, title, text]) => (
                 <div key={number} className="flex gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{number}</span>
@@ -366,7 +444,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 </details>
               ))}
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">Page last checked {formatUpdated(MECHANICAL_AREAS_UPDATED)} by Henry, {BRAND}.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Page last checked {formatUpdated(mechanicalAreaUpdated(area))} by Henry, {BRAND}.</p>
           </div>
         </div>
       </section>
@@ -375,7 +453,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
         <section className="py-10 sm:py-14">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl">
-              <h2 className="text-2xl font-bold">Nearby areas I cover</h2>
+              <h2 className="text-2xl font-bold">Nearby areas {inspector ? "we" : "I"} cover</h2>
               <AreaMap highlight={area.slug} service="mechanical" className="mt-5" />
               <div className="mt-6 flex flex-wrap gap-2">
                 {related.map((other) => (
@@ -391,7 +469,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                   href="/mechanical-inspection#areas"
                   className="inline-flex min-h-11 items-center rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold transition hover:bg-muted/30"
                 >
-                  All areas I cover
+                  All areas {inspector ? "we" : "I"} cover
                 </Link>
               </div>
             </div>

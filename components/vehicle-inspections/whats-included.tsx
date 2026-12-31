@@ -43,7 +43,16 @@ function List({ items, icon: Icon, iconClassName }: { items: Item[]; icon: Lucid
   )
 }
 
-export function WhatsIncluded() {
+// `place` names the area on an area page in place of the general list of regions. `within24` and `ev` are for the
+// pages of an area a local inspector covers: the report is promised within 24 hours there, and the battery report
+// is left off until he offers it.
+export function WhatsIncluded({ place, within24 = false, ev = true }: { place?: string; within24?: boolean; ev?: boolean } = {}) {
+  const inBoth = IN_BOTH.map((item) => {
+    if (place && item.label === "We come to the car") return { ...item, note: `At the dealer, the seller's home or yours, anywhere in ${place}` }
+    if (within24 && item.label === "Video review, photos and a same-day report") return { ...item, label: "Video review, photos and a report within 24 hours" }
+    return item
+  })
+
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
@@ -62,7 +71,7 @@ export function WhatsIncluded() {
       <div className="grid gap-4 md:grid-cols-2">
         <section className="rounded-2xl border border-border bg-white p-4">
           <h3 className="text-sm font-bold uppercase tracking-wide text-primary">In both inspections</h3>
-          <List items={IN_BOTH} icon={Check} iconClassName="text-emerald-600" />
+          <List items={inBoth} icon={Check} iconClassName="text-emerald-600" />
         </section>
         <section className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-4">
           <h3 className="text-sm font-bold uppercase tracking-wide text-primary">Premium also adds</h3>
@@ -70,7 +79,7 @@ export function WhatsIncluded() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+      {ev && <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="flex items-start gap-2 font-bold leading-snug">
             <BatteryCharging className="h-5 w-5 shrink-0 text-emerald-700" />
@@ -98,7 +107,7 @@ export function WhatsIncluded() {
             The battery health check on its own is £149.99.
           </a>
         </p>
-      </section>
+      </section>}
 
       <p className="text-sm text-muted-foreground">Searches depend on the records available, and electric checks on what the car supports.</p>
     </div>
