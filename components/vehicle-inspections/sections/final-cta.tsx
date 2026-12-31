@@ -9,7 +9,7 @@ export function FinalCta() {
         <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-white px-6 py-10 text-center shadow-lg sm:px-10 sm:py-14">
           <h2 className="text-balance text-3xl font-bold sm:text-4xl lg:text-5xl">Don&apos;t buy a used car blind</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Book in a couple of minutes, choose your exact time and get the video report the same day.
+            Book in a couple of minutes, choose your exact time and get the video report within 24 hours.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/book" className="inline-flex h-14 items-center justify-center rounded-xl bg-primary px-8 text-lg font-bold text-primary-foreground shadow-md transition hover:bg-primary/90">

@@ -3,7 +3,7 @@ import { Camera, ClipboardCheck, PhoneCall, Video, type LucideIcon } from "lucid
 const ITEMS: Array<{ icon: LucideIcon; title: string; text: string }> = [
   { icon: Camera, title: "Comprehensive photos", text: "Every area of the car, so you see what we saw." },
   { icon: Video, title: "A video review", text: "The findings explained in plain English." },
-  { icon: ClipboardCheck, title: "A written report", text: "Sent the same day, to keep and to show the seller." },
+  { icon: ClipboardCheck, title: "A written report", text: "Sent within 24 hours, to keep and to show the seller." },
   { icon: PhoneCall, title: "A call with Henry", text: "Talk through what it means before you decide." },
 ]
 
@@ -14,7 +14,7 @@ export function ReportStrip() {
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary">Your report</p>
-          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl lg:text-5xl">You get the evidence, the same day</h2>
+          <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl lg:text-5xl">You get the evidence within 24 hours</h2>
         </div>
 
         <div className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

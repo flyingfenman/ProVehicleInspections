@@ -89,7 +89,7 @@ export const whatItChecks: Guide = {
     { type: "h2", text: "What you get" },
     {
       type: "p",
-      text: "A written report the same day with photographs and a video walk-round, the scan results, the paint readings in a Premium, a verdict, and a call to talk it through. [The sample report](/sample-report) shows the layout, and [what we inspect](/what-we-inspect) lists every point by group.",
+      text: "A written report within 24 hours with photographs and a video walk-round, the scan results, the paint readings in a Premium, a verdict, and a call to talk it through. [The sample report](/sample-report) shows the layout, and [what we inspect](/what-we-inspect) lists every point by group.",
     },
     {
       type: "note",
@@ -100,7 +100,7 @@ export const whatItChecks: Guide = {
     {
       question: "How long does a pre-purchase inspection take?",
       answer:
-        "A Standard inspection takes 40 to 60 minutes at the car and a Premium 70 to 90, including the road test. The report follows the same day.",
+        "A Standard inspection takes 40 to 60 minutes at the car and a Premium 70 to 90, including the road test. The report follows within 24 hours.",
     },
     {
       question: "Do you need the seller's permission?",

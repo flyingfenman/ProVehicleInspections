@@ -31,7 +31,7 @@ export function RealReportClose({ report }: { report: RealReport }) {
             <h2 className="text-2xl font-bold sm:text-3xl">Want a report like this on the car you&apos;re buying?</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
               This was our {report.packageName}: 260 points, a full diagnostic scan, the history check, a road test,
-              repair cost guidance and the photos, the same day. We come to the car, wherever it is being sold.
+              repair cost guidance and the photos, within 24 hours. We come to the car, wherever it is being sold.
             </p>
             <Link
               href="/book?package=premium"

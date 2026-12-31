@@ -26,7 +26,7 @@ const steps = [
     number: "04",
     icon: FileCheck2,
     title: "Understand before you decide",
-    description: "Both packages include a clear video review, photo evidence, a same-day report and a personal call to guide your decision. Keep the findings for future reference.",
+    description: "Both packages include a clear video review, photo evidence, a report within 24 hours and a personal call to guide your decision. Keep the findings for future reference.",
   },
 ]
 

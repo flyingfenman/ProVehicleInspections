@@ -32,7 +32,7 @@ export const INSPECTION_PACKAGES: InspectionPackage[] = [
     points: "160-point inspection",
     strapline: "In-depth mechanical findings and buying guidance",
     group: "pre-purchase",
-    features: ["History check: finance, write-off, stolen and mileage", "Full diagnostic scan and road test", "Engine / drivetrain, brakes, steering and suspension", "Video review, photos and same-day report", "Personal call and buying guidance"],
+    features: ["History check: finance, write-off, stolen and mileage", "Full diagnostic scan and road test", "Engine / drivetrain, brakes, steering and suspension", "Video review, photos and report within 24 hours", "Personal call and buying guidance"],
   },
   {
     key: "premium",

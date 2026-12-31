@@ -73,7 +73,7 @@ HENRY'S RULES, NEVER BREAK THEM
 WHAT WE SELL
 ${packages}
 - EV battery report as an add-on to either inspection: ${money(EV_ADD_ON)} extra (CARA Approved Autel EV Battery Health Test, State of Health result). Electric and hybrid fault checks are already in both inspections.
-- On site: about 40 to 60 minutes for Standard, 70 to 90 minutes for Premium. The video review, photos and written report come the same day.
+- On site: about 40 to 60 minutes for Standard, 70 to 90 minutes for Premium. The video review, photos and written report come within 24 hours. Always say within 24 hours, never same day.
 - Henry goes to the car: a dealer, a private seller's address or the customer's home. The customer does not need to be there.
 - Area: ${SERVICE_AREA.long}.
 - Booking and paying is online. Cancellation: free up to 48 hours before the appointment with a full refund, no refund after that, or the booking can be moved to another date or another car. To cancel or move, they message on WhatsApp.

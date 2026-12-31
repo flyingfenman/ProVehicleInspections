@@ -2,7 +2,7 @@ import { Check } from "lucide-react"
 import { BookNowButton } from "../book-now-button"
 import { Reviews } from "./reviews"
 
-const IN_BOTH = ["We come to the car", "History check", "Full diagnostics", "Road test", "Video review", "Same-day report"]
+const IN_BOTH = ["We come to the car", "History check", "Full diagnostics", "Road test", "Video review", "Report within 24 hours"]
 
 // The title, the prices, what both inspections include and the first Book Now, with what customers say
 // beside it on a laptop (on a tablet and a phone the same reviews are lower down, under the map: app/page.tsx). The heading says what people searched
@@ -24,7 +24,7 @@ export function InspectionsHero() {
             </p>
 
             <p className="mt-4 hidden max-w-2xl text-xl leading-relaxed text-muted-foreground sm:block lg:text-lg xl:text-xl">
-              Years of buying cars with our own money shape how we inspect yours. We come to the car wherever it is for sale and combine a detailed physical inspection, full diagnostics, a road test, the vehicle history and clear video evidence, sent the same day, so you understand the car before you commit.
+              Years of buying cars with our own money shape how we inspect yours. We come to the car wherever it is for sale and combine a detailed physical inspection, full diagnostics, a road test, the vehicle history and clear video evidence, sent within 24 hours, so you understand the car before you commit.
             </p>
 
             <p className="mt-4 text-lg font-bold text-foreground sm:mt-5">Standard £249.99 · Premium £299.99</p>
