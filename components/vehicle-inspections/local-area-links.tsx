@@ -6,8 +6,8 @@ import { AreaMap } from "@/components/vehicle-inspections/area-map"
 
 // Every area page on the home page, just above the FAQs: the clickable map, then the same pages as plain links, grouped.
 // The mechanical inspection page shows the same card with `service="mechanical"`, which links to the mechanical page
-// for each area instead. The places a local inspector covers (the south coast) follow as a group of their own, with
-// their own closer map, so each of those cities is a pin and a link like the others.
+// for each area instead. The south coast follows as a group of its own, with a closer map, so each of its ten cities is
+// a pin and a link like the others.
 export function LocalAreaLinks({ service = "pre-purchase" }: { service?: "pre-purchase" | "mechanical" } = {}) {
   const pathFor = service === "mechanical" ? mechanicalAreaPath : areaPath
   const groups = [

@@ -1,6 +1,6 @@
 import { areaPath, getArea, type Area, type InspectorKey } from "@/lib/areas"
 import { mechanicalAreaPath } from "@/lib/areas/mechanical"
-import { CITY_PINS, CONTEXT_PATHS, MAP_VIEWBOX, MINOR_LABELS, REGION_LABELS, REGION_PATHS, SOUTH_COAST_MAP, type AreaMapShapes } from "@/lib/areas/map-shapes"
+import { CITY_PINS, CONTEXT_PATHS, COVERED_PATH, MAP_VIEWBOX, MINOR_LABELS, REGION_LABELS, REGION_PATHS, SOUTH_COAST_MAP, type AreaMapShapes } from "@/lib/areas/map-shapes"
 import { cn } from "@/lib/utils"
 
 // The areas we cover as a map: every county and city page is a link. Plain server-rendered SVG built from ONS
@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils"
 // area slug and marks that county or city, for use on the area pages themselves. `service="mechanical"` points every
 // county and city at its mechanical inspection page instead of its pre-purchase one.
 //
-// There are two maps. The main one is the counties and cities Henry covers himself. `map="south-coast"` is the
-// places covered from Bognor Regis, drawn closer in so each city has room for its pin. An area page gets the map its
-// own area is on without asking.
+// There are two maps. The main one is every county we cover, from Nottinghamshire down to the south coast.
+// `map="south-coast"` is the south coast counties again, drawn closer in so each of its ten cities has room for a pin
+// and its name. A south coast area page gets the closer map without asking.
 
 type MapKey = "main" | InspectorKey
 
@@ -19,6 +19,7 @@ const MAPS: Record<MapKey, AreaMapShapes & { label: string }> = {
     viewBox: MAP_VIEWBOX,
     regionPaths: REGION_PATHS,
     contextPaths: CONTEXT_PATHS,
+    coveredPath: COVERED_PATH,
     regionLabels: REGION_LABELS,
     minorLabels: MINOR_LABELS,
     cityPins: CITY_PINS,
@@ -26,7 +27,7 @@ const MAPS: Record<MapKey, AreaMapShapes & { label: string }> = {
   },
   "south-coast": {
     ...SOUTH_COAST_MAP,
-    label: "Map of the south coast cities we cover, in West Sussex and the parts of Hampshire, Surrey and East Sussex around it. Each one links to its page.",
+    label: "Map of the south coast counties and cities we cover: West Sussex, Surrey and Hampshire, up to the London border. Each one links to its page.",
   },
 }
 
@@ -65,14 +66,8 @@ export function AreaMap({ highlight, className, service = "pre-purchase", map }:
           {shapes.contextPaths.map((county) => (
             <path key={county.name} d={county.d} className="fill-slate-100 stroke-white" strokeWidth={1.5} strokeLinejoin="round" />
           ))}
-          {/* Covered land that has no county page of its own: the same colour as a covered county, with no link. It is
-              painted white first so the grey of the county underneath does not darken it. */}
-          {shapes.coveredPath && (
-            <>
-              <path d={shapes.coveredPath} className="fill-white" />
-              <path d={shapes.coveredPath} className="fill-primary/20 stroke-white" strokeWidth={2} strokeLinejoin="round" />
-            </>
-          )}
+          {/* Covered land that has no county page of its own: the same colour as a covered county, with no link. */}
+          {shapes.coveredPath && <path d={shapes.coveredPath} className="fill-primary/20 stroke-white" strokeWidth={2} strokeLinejoin="round" />}
         </g>
 
         {regions.map(({ slug, d, area }) => {

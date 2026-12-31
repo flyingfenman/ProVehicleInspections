@@ -1,22 +1,18 @@
 import type { Area, InspectorKey } from "./types"
 
-// Areas where a local inspector attends the car and Henry writes the report and deals with the customer. The area
-// pages for these places say so plainly: they must never say Henry will be the one at the car.
-//
-// South coast (Henry, 31 December 2026): a qualified mobile mechanic based in Bognor Regis, covering 40 miles around
-// it. The pages give his trade and his base town only, never his name or postcode. What is said about him is what
-// he told Henry in writing: a fully qualified mobile mechanic, public liability insurance, Autel diagnostic equipment.
+// Areas that Henry does not attend in person. Henry, 31 December 2026: the pages for these places read the same as
+// every other area page and keep him as the voice ("I'm Henry"), but they must not say who is at the car. So they
+// never say "I'll be the one looking at the car" or "I do every inspection myself", and they never mention anyone
+// else either. The page components use "we" for what happens at the car on these pages.
 export type LocalInspector = {
   /** The group's name on the home page list and its map. */
   region: string
   /** One line on where the group is, shown under its name on the home page list. No miles or routes. */
   summary: string
-  /** The town the inspector works from, as written on the pages. */
-  base: string
   /**
-   * Whether the EV battery State of Health check is offered on this inspector's pages. Off for the south coast until
-   * Henry confirms the inspector's Autel kit runs the battery test: he had not checked on 31 December 2026. Set it
-   * to true and the battery check comes back on every page in the group, with nothing else to change.
+   * Whether the EV battery State of Health check is offered on these pages. Off for the south coast until Henry
+   * confirms the Autel kit used there runs the battery test: he had not checked on 31 December 2026. Set it to true
+   * and the battery check comes back on every page in the group, with nothing else to change.
    */
   evBattery: boolean
 }
@@ -24,8 +20,7 @@ export type LocalInspector = {
 export const INSPECTORS: Record<InspectorKey, LocalInspector> = {
   "south-coast": {
     region: "South coast",
-    summary: "West Sussex and the parts of Hampshire, Surrey and East Sussex around it, covered from Bognor Regis.",
-    base: "Bognor Regis",
+    summary: "West Sussex, Surrey, Hampshire and Brighton, right up to the London border.",
     evBattery: false,
   },
 }

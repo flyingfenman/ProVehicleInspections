@@ -38,33 +38,28 @@ const INCLUDED = [
   "No call-out or mileage charge: the price is the price",
 ]
 
-// The same list where a local inspector attends the car (lib/areas/inspectors.ts): Henry still writes the report and
-// goes through it, so only the lines about who is at the car change.
+// The same list for the south coast areas (lib/areas/inspectors.ts), where the page never says who is at the car.
 const INCLUDED_INSPECTOR = [
   "Independent and unbiased: we work for neither side",
   "Full Autel diagnostic scan of every module",
   "Fault codes with their freeze-frame data",
   "Live data read with the engine running",
   "In-depth photos and video of the fault and any work done",
-  "Written report with the findings and the most likely cause",
+  "Written report with my findings and the most likely cause",
   "Signed statement of truth",
   "I go through the report with you and answer your questions",
   "No call-out or mileage charge: the price is the price",
 ]
 
-// The same answers on every mechanical area page, in Henry's words, with the place name filled in. With
-// `inspectorBase` set (the town a local inspector works from), the answers about who is at the car say so and never
-// say Henry comes to the car himself.
-function mechanicalAreaFaqs(place: string, inspectorBase?: string) {
-  if (inspectorBase) {
+// The same answers on every mechanical area page, in Henry's words, with the place name filled in. `southCoast` is
+// for the south coast areas: the same answers with "we" at the car, so nothing says who attends (Henry, 31 December
+// 2026: keep these pages the same as the others and just don't mention it).
+function mechanicalAreaFaqs(place: string, southCoast = false) {
+  if (southCoast) {
     return [
       {
         question: `How much is a mechanical inspection in ${place}?`,
         answer: `£499.99, paid when you book. It's the same price anywhere in ${place}, with no mileage or call-out charge.`,
-      },
-      {
-        question: `Who inspects the car in ${place}?`,
-        answer: `My south coast inspector, a qualified mobile mechanic based in ${inspectorBase}. I speak to you first so he knows exactly what to look for, and I write the report from what he records at the car. I'm Henry and I own Pro Vehicle Inspections.`,
       },
       {
         question: "Where does the car need to be?",
@@ -73,7 +68,7 @@ function mechanicalAreaFaqs(place: string, inspectorBase?: string) {
       {
         question: "Can you tell if the fault was there when I bought the car?",
         answer:
-          "I can't promise that before the car has been seen. The report sets out what the car has stored, what the live data shows and what can be seen, with my opinion on the most likely cause. If the evidence doesn't show when it started, the report says so.",
+          "I can't promise that before we've seen the car. The report sets out what the car has stored, what the live data shows and what can be seen, with my opinion on the most likely cause. If the evidence doesn't show when it started, the report says so.",
       },
       {
         question: "Will you take the engine apart?",
@@ -83,7 +78,7 @@ function mechanicalAreaFaqs(place: string, inspectorBase?: string) {
       {
         question: "Will the report say the garage or dealer is at fault?",
         answer:
-          "It sets out what was found and my opinion on the most likely cause. We work for neither side, so it says what the evidence shows, whichever way that goes.",
+          "It sets out what we found and my opinion on the most likely cause. We work for neither side, so it says what the evidence shows, whichever way that goes.",
       },
       {
         question: "Can I use the report in a Small Claims case?",
@@ -140,10 +135,10 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
   const place = inPlace(area)
   const h1 = mechanicalAreaH1(area)
   const url = `${SITE_URL}${mechanicalAreaPath(area)}`
-  // Set where a local inspector attends the car instead of Henry: the wording below changes so it never says Henry
-  // does the inspection himself.
+  // Set for the south coast areas: the wording is the same as every other area page except that it never says who is
+  // at the car.
   const inspector = inspectorFor(area)
-  const faqs = mechanicalAreaFaqs(place, inspector?.base)
+  const faqs = mechanicalAreaFaqs(place, Boolean(inspector))
   const related = area.related.map((slug) => areas.find((other) => other.slug === slug)).filter((other): other is Area => Boolean(other))
   const whatsappHref = `${SITE.whatsapp}?text=${encodeURIComponent(`Hi, I'd like a mechanical inspection in ${place}. What has happened with the car: `)}`
 
@@ -245,15 +240,15 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
               </div>
               {inspector ? (
                 <>
-                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. A local mechanic records the evidence and I write your report.</h2>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. We work for neither side.</h2>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    When a repair goes wrong, or a fault shows up soon after you buy a car, it often comes down to your word against the garage&apos;s or the dealer&apos;s. We work for neither side. I speak to you first, so I know what has happened and what needs looking at.
+                    When a repair goes wrong, or a fault shows up soon after you buy a car, it often comes down to your word against the garage&apos;s or the dealer&apos;s. We work for neither side. We come to the car wherever it is in {place} and record what it shows.
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    My south coast inspector, a qualified mobile mechanic based {area.name === inspector.base ? "here in the town" : `in ${inspector.base}`}, then comes to the car wherever it is in {place}. He runs in-depth diagnostics on every system with Autel equipment, reads the fault codes with their freeze-frame data, records live data with the engine running, and takes in-depth photos and video of the fault and of any work that was done.
+                    We run in-depth diagnostics on every system with an Autel tablet, read the fault codes with their freeze-frame data, record live data with the engine running, and take in-depth photos and video of the fault and of any work that was done.
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    I write it all up in a report with the findings and my opinion on the most likely cause, with a signed statement of truth. It says what the evidence shows, whichever way that goes.
+                    It all goes into a written report with my findings and my opinion on the most likely cause, with a signed statement of truth. It says what the evidence shows, whichever way that goes.
                   </p>
                 </>
               ) : (
@@ -362,7 +357,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 <p className="mt-2 text-4xl font-bold">£499.99</p>
                 <p className="mt-2 font-semibold">Independent, unbiased fault report</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  In-depth diagnostics, live data, photos and video, written up with {inspector ? "the" : "my"} findings and the most likely cause, and a signed statement of truth to go with it.
+                  In-depth diagnostics, live data, photos and video, written up with my findings and the most likely cause, and a signed statement of truth to go with it.
                 </p>
                 <Link href={BOOK_HREF} className="mt-4 inline-flex min-h-11 items-center font-bold text-primary hover:underline">
                   Book Mechanical <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -404,7 +399,7 @@ export function LocalMechanicalPage({ area }: { area: Area }) {
                 ["1", "Book and tell me what happened", "Pick a time and pay online. The form asks which garage or dealer is involved and what has happened, so I know what to look for."],
                 ["2", inspector ? "We come to the car" : "I come to the car", `Wherever it is in ${place}, for the same price.`],
                 ["3", "Diagnostics, live data, photos and video", "A full scan of every module, live data with the engine running, and photos and video of the fault and any work that was done."],
-                ["4", "Your written report", `${inspector ? "The" : "My"} findings and the most likely cause, laid out so a garage, a dealer or a judge can follow it. Then I go through it with you.`],
+                ["4", "Your written report", "My findings and the most likely cause, laid out so a garage, a dealer or a judge can follow it. Then I go through it with you."],
               ].map(([number, title, text]) => (
                 <div key={number} className="flex gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{number}</span>

@@ -1,5 +1,5 @@
-// Builds lib/areas/map-shapes.ts, the outlines behind the "Areas we cover" maps: the main map of the counties and
-// cities Henry covers himself, and the south coast map of the places covered from Bognor Regis.
+// Builds lib/areas/map-shapes.ts, the outlines behind the "Areas we cover" maps: the main map of every county we
+// cover, and a closer map of the south coast so each of its cities has room for a pin.
 //
 // Source: ONS Local Authority Districts (December 2024) boundaries, ultra generalised (BUC), Open Government
 // Licence v3.0. Contains OS data © Crown copyright and database right 2024.
@@ -22,6 +22,23 @@ const MAPSHAPER = "mapshaper@0.6.102"
 const ONS =
   "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD,LAD24NM&outSR=4326&f=geojson"
 
+// The south coast (Henry, 31 December 2026: "do it with borders not a circular radius", and close enough to London
+// that it joins). Whole counties, so the edge of what is covered is a real border: West Sussex, Surrey up to the
+// London boundary, and Hampshire with Portsmouth and Southampton. East of West Sussex it is Brighton and Hove and the
+// Lewes district, which have no county page of their own, so they are drawn as covered land without a link.
+const SOUTH_COAST_COUNTIES = {
+  "vehicle-inspection-west-sussex": [range("E07000", 223, 229)],
+  "vehicle-inspection-surrey": [range("E07000", 207, 217)],
+  "vehicle-inspection-hampshire": [range("E07000", 84, 94), "E06000044", "E06000045"],
+}
+const SOUTH_COAST_UNLINKED = { "Brighton and Lewes": ["E06000043", "E07000063"] }
+// The rest of East Sussex, and the other neighbours along the coast, for context.
+const SOUTH_COAST_CONTEXT = {
+  "East Sussex": ["E07000061", "E07000062", "E07000064", "E07000065"],
+  "Isle of Wight": ["E06000046"],
+  Dorset: ["E06000058", "E06000059"],
+}
+
 // Covered regions, keyed by the area page slug they link to, as lists of district codes.
 const COVERED = {
   "vehicle-inspection-london": [range("E09000", 1, 33)],
@@ -37,6 +54,7 @@ const COVERED = {
   "vehicle-inspection-lincolnshire": ["E07000136", "E07000139", "E07000140", "E07000141"],
   "vehicle-inspection-west-midlands": [range("E08000", 25, 31)],
   "vehicle-inspection-warwickshire": [range("E07000", 218, 222)],
+  ...SOUTH_COAST_COUNTIES,
 }
 
 // Neighbouring counties drawn for context only, no links.
@@ -51,10 +69,10 @@ const CONTEXT = {
   Buckinghamshire: ["E06000060", "E06000042"],
   Berkshire: [range("E06000", 36, 41)],
   Wiltshire: ["E06000054", "E06000030"],
-  Hampshire: [range("E07000", 84, 94)],
-  Surrey: [range("E07000", 207, 217)],
+  Somerset: ["E06000066", "E06000022", "E06000025"],
   Kent: [range("E07000", 105, 116), "E06000035"],
   "South Yorkshire": [range("E08000", 16, 19)],
+  ...SOUTH_COAST_CONTEXT,
 }
 
 // Short labels and hand-placed positions (longitude, latitude) where the automatic inner point sits badly,
@@ -74,6 +92,9 @@ const LABELS = {
   // On phones the label sits above the county so Birmingham's name can go above its pin, clear of Coventry.
   "vehicle-inspection-west-midlands": { text: "W. Midlands", at: [-1.85, 52.6], phoneAt: [-1.86, 52.74] },
   "vehicle-inspection-warwickshire": { text: "Warks", at: [-1.7, 52.17] },
+  "vehicle-inspection-surrey": { text: "Surrey", at: [-0.2, 51.26] },
+  "vehicle-inspection-hampshire": { text: "Hants", at: [-1.22, 51.12] },
+  "vehicle-inspection-west-sussex": { text: "W. Sussex", at: [-0.42, 50.98] },
 }
 
 // Smaller names for places inside a region that buyers look for by name, drawn in the region's colour.
@@ -92,56 +113,55 @@ const PINS = {
   "vehicle-inspection-northampton": { text: "Northampton", at: [-0.9027, 52.2405], side: "left", phoneSide: "right" },
   "vehicle-inspection-norwich": { text: "Norwich", at: [1.2974, 52.6309], side: "below" },
   "vehicle-inspection-ipswich": { text: "Ipswich", at: [1.1482, 52.0567], side: "below" },
+  // The south coast cities that have room for their name at this scale. All ten are on the closer map below.
+  "vehicle-inspection-southampton": { text: "Southampton", at: [-1.4043, 50.9049], side: "left" },
+  "vehicle-inspection-portsmouth": { text: "Portsmouth", at: [-1.0912, 50.7968], side: "left" },
+  "vehicle-inspection-bognor-regis": { text: "Bognor Regis", at: [-0.6707, 50.7844], side: "below" },
+  "vehicle-inspection-brighton": { text: "Brighton", at: [-0.1377, 50.8224], side: "right" },
+  "vehicle-inspection-guildford": { text: "Guildford", at: [-0.5759, 51.2394], side: "left" },
 }
 
 // The frame: covered area plus a margin, in degrees. Context counties are clipped to it.
-const BBOX = { west: -2.3, east: 1.82, south: 51.24, north: 53.52 }
+const BBOX = { west: -2.3, east: 1.82, south: 50.67, north: 53.52 }
 const WIDTH = 1000
 const PAD = 8
 
-// The south coast map: the same drawing at a closer scale, for the places a local inspector covers from Bognor Regis
-// (lib/areas/inspectors.ts). West Sussex has a county page, so it is an outline that links to it. The rest of what is
-// covered is everything inside RADIUS_MILES of Bognor Regis, in a straight line, whatever county it falls in: that
-// land is drawn in the covered colour with no link of its own. The Isle of Wight is inside the circle but across
-// the water, so it stays as context. London sits on the top edge and is covered from the main map's side.
+// The south coast map: the same counties at a closer scale, so all ten of its cities fit as pins with their names.
+// London sits along the top edge, where Surrey meets it.
 const SOUTH_COAST = {
   covered: {
-    "vehicle-inspection-west-sussex": [range("E07000", 223, 229)],
+    ...SOUTH_COAST_COUNTIES,
     "vehicle-inspection-london": [range("E09000", 1, 33)],
   },
+  unlinked: SOUTH_COAST_UNLINKED,
   context: {
-    Hampshire: [range("E07000", 84, 94), "E06000044", "E06000045"],
-    "Isle of Wight": ["E06000046"],
-    Surrey: [range("E07000", 207, 217)],
-    "East Sussex": [range("E07000", 61, 65), "E06000043"],
+    ...SOUTH_COAST_CONTEXT,
     Kent: [range("E07000", 105, 116), "E06000035"],
     Berkshire: [range("E06000", 36, 41)],
+    Buckinghamshire: ["E06000060"],
     Wiltshire: ["E06000054"],
-    Dorset: ["E06000058", "E06000059"],
   },
-  radius: { centre: [-0.6707, 50.7844], miles: 40, except: ["Isle of Wight"] },
   labels: {
-    "vehicle-inspection-west-sussex": { text: "West Sussex", at: [-0.6, 50.955] },
+    "vehicle-inspection-west-sussex": { text: "West Sussex", at: [-0.56, 50.955] },
+    "vehicle-inspection-surrey": { text: "Surrey", at: [-0.36, 51.28] },
+    "vehicle-inspection-hampshire": { text: "Hampshire", at: [-1.13, 51.17] },
+    "vehicle-inspection-london": { text: "London", at: [-0.12, 51.43] },
   },
-  minorLabels: [
-    { text: "Hampshire", at: [-1.06, 50.975] },
-    { text: "Surrey", at: [-0.36, 51.2] },
-    { text: "East Sussex", at: [0.06, 50.94] },
-  ],
+  minorLabels: [],
   pins: {
     "vehicle-inspection-bognor-regis": { text: "Bognor Regis", at: [-0.6707, 50.7844], side: "below" },
     "vehicle-inspection-chichester": { text: "Chichester", at: [-0.779, 50.8365], side: "above" },
     "vehicle-inspection-worthing": { text: "Worthing", at: [-0.3712, 50.8143], side: "above" },
     "vehicle-inspection-brighton": { text: "Brighton", at: [-0.1377, 50.8224], side: "right" },
-    "vehicle-inspection-portsmouth": { text: "Portsmouth", at: [-1.0912, 50.7968], side: "below" },
+    "vehicle-inspection-portsmouth": { text: "Portsmouth", at: [-1.0912, 50.7968], side: "below", phoneSide: "left" },
     "vehicle-inspection-southampton": { text: "Southampton", at: [-1.4043, 50.9049], side: "above" },
     "vehicle-inspection-winchester": { text: "Winchester", at: [-1.311, 51.0618], side: "above" },
-    "vehicle-inspection-guildford": { text: "Guildford", at: [-0.5759, 51.2394], side: "above" },
+    "vehicle-inspection-guildford": { text: "Guildford", at: [-0.5759, 51.2394], side: "left" },
     "vehicle-inspection-crawley": { text: "Crawley", at: [-0.1882, 51.1145], side: "right" },
     "vehicle-inspection-horsham": { text: "Horsham", at: [-0.3281, 51.0621], side: "left" },
   },
-  bbox: { west: -1.66, east: 0.32, south: 50.67, north: 51.375 },
-  // Drawn at twice the scale of the main map, so it keeps more of the coastline.
+  bbox: { west: -1.98, east: 0.22, south: 50.67, north: 51.5 },
+  // Drawn at nearly twice the scale of the main map, so it keeps more of the coastline.
   simplify: "70%",
   midLatitude: 51,
 }
@@ -165,7 +185,7 @@ async function loadDistricts(path) {
   return { type: "FeatureCollection", features }
 }
 
-const MAIN = { covered: COVERED, context: CONTEXT, labels: LABELS, minorLabels: MINOR_LABELS, pins: PINS, bbox: BBOX, simplify: "30%", midLatitude: 52.4 }
+const MAIN = { covered: COVERED, unlinked: SOUTH_COAST_UNLINKED, context: CONTEXT, labels: LABELS, minorLabels: MINOR_LABELS, pins: PINS, bbox: BBOX, simplify: "30%", midLatitude: 52.4 }
 
 const districts = await loadDistricts(process.argv[2])
 const sourceCodes = new Set(districts.features.map((f) => f.properties.LAD24CD))
@@ -181,32 +201,18 @@ function mapshaper(...args) {
   execFileSync("npx", ["--yes", MAPSHAPER, ...args], { stdio: "inherit" })
 }
 
-// A circle on the ground as a GeoJSON polygon: `miles` from `centre` in every direction.
-function circle([lon, lat], miles) {
-  const rad = (d) => (d * Math.PI) / 180
-  const deg = (r) => (r * 180) / Math.PI
-  const angular = miles / 3958.7613
-  const ring = []
-  for (let step = 0; step <= 180; step++) {
-    const bearing = rad(step * 2)
-    const lat2 = Math.asin(Math.sin(rad(lat)) * Math.cos(angular) + Math.cos(rad(lat)) * Math.sin(angular) * Math.cos(bearing))
-    const lon2 = rad(lon) + Math.atan2(Math.sin(bearing) * Math.sin(angular) * Math.cos(rad(lat)), Math.cos(angular) - Math.sin(rad(lat)) * Math.sin(lat2))
-    ring.push([Math.round(deg(lon2) * 1e5) / 1e5, Math.round(deg(lat2) * 1e5) / 1e5])
-  }
-  ring[ring.length - 1] = ring[0]
-  return { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } }] }
-}
-
 function buildMap(name, map) {
   const regionOf = new Map()
-  for (const [key, lists] of Object.entries(map.covered)) for (const code of lists.flat()) regionOf.set(code, { key, covered: true })
-  for (const [key, lists] of Object.entries(map.context)) for (const code of lists.flat()) regionOf.set(code, { key, covered: false })
+  // covered: 1 is a region with a page to link to, 2 is covered land without one, 0 is a neighbour drawn for context.
+  for (const [key, lists] of Object.entries(map.covered)) for (const code of lists.flat()) regionOf.set(code, { key, covered: 1 })
+  for (const [key, lists] of Object.entries(map.unlinked ?? {})) for (const code of lists.flat()) regionOf.set(code, { key, covered: 2 })
+  for (const [key, lists] of Object.entries(map.context)) for (const code of lists.flat()) regionOf.set(code, { key, covered: 0 })
 
   const tagged = {
     type: "FeatureCollection",
     features: districts.features
       .filter((f) => regionOf.has(f.properties.LAD24CD))
-      .map((f) => ({ ...f, properties: { region: regionOf.get(f.properties.LAD24CD).key, covered: regionOf.get(f.properties.LAD24CD).covered ? 1 : 0 } })),
+      .map((f) => ({ ...f, properties: { region: regionOf.get(f.properties.LAD24CD).key, covered: regionOf.get(f.properties.LAD24CD).covered } })),
   }
   const missing = [...regionOf.keys()].filter((code) => !sourceCodes.has(code))
   if (missing.length) console.warn("District codes not found in the source:", missing.join(", "))
@@ -245,30 +251,18 @@ function buildMap(name, map) {
   }
 
   const covered = {}
+  const unlinked = []
   const context = []
   for (const f of regions.features) {
     if (!f.geometry) continue
     const d = geometryPath(f.geometry)
-    if (f.properties.covered) covered[f.properties.region] = d
+    if (f.properties.covered === 1) covered[f.properties.region] = d
+    else if (f.properties.covered === 2) unlinked.push(d)
     else context.push({ name: f.properties.region, d })
   }
   for (const key of Object.keys(map.covered)) if (!covered[key]) throw new Error(`No outline for ${key}`)
 
-  // Land inside the radius that has no county page of its own: the context counties, cut to the circle and merged
-  // into one shape. It is cut from the outlines above after they were simplified, so the edges line up exactly.
-  let radius
-  if (map.radius) {
-    const circleFile = join(tmp, `${name}-circle.json`)
-    const radiusFile = join(tmp, `${name}-radius.json`)
-    writeFileSync(circleFile, JSON.stringify(circle(map.radius.centre, map.radius.miles)))
-    const keep = `covered == 0 && ${JSON.stringify(map.radius.except)}.indexOf(region) < 0`
-    mapshaper(regionsFile, "-filter", keep, "-clip", circleFile, "-dissolve", "-o", "format=geojson", "precision=0.00001", radiusFile)
-    // With no fields left after the merge, mapshaper writes a bare GeometryCollection.
-    const merged = JSON.parse(readFileSync(radiusFile, "utf8"))
-    const shapes = merged.features ? merged.features.map((f) => f.geometry) : merged.geometries
-    radius = shapes.filter(Boolean).map(geometryPath).join("")
-    if (!radius) throw new Error(`No land inside the radius for ${name}`)
-  }
+  if (map.unlinked && !unlinked.length) throw new Error(`No outline for the covered land without a page on ${name}`)
 
   const place = ([lon, lat]) => project([lon, lat]).map(r1)
   const labels = Object.fromEntries(
@@ -281,7 +275,7 @@ function buildMap(name, map) {
   const pins = Object.fromEntries(
     Object.entries(map.pins).map(([key, { text, at, side, phoneSide }]) => [key, { text, x: place(at)[0], y: place(at)[1], side, ...(phoneSide ? { phoneSide } : {}) }]),
   )
-  return { height, covered, context, radius, labels, minorLabels, pins }
+  return { height, covered, context, unlinked: unlinked.join(""), labels, minorLabels, pins }
 }
 
 const main = buildMap("main", MAIN)
@@ -298,6 +292,9 @@ export const REGION_PATHS: Record<string, string> = ${JSON.stringify(main.covere
 
 /** Neighbouring counties, drawn for context only. */
 export const CONTEXT_PATHS: { name: string; d: string }[] = ${JSON.stringify(main.context, null, 2)}
+
+/** Covered land with no page of its own (Brighton and Hove and the Lewes district), drawn in the covered colour without a link. */
+export const COVERED_PATH = ${JSON.stringify(main.unlinked)}
 
 /** Where each region's short label sits. */
 export const REGION_LABELS: Record<string, { text: string; x: number; y: number; phoneX?: number; phoneY?: number }> = ${JSON.stringify(main.labels, null, 2)}
@@ -322,13 +319,13 @@ export type AreaMapShapes = {
   cityPins: Record<string, { text: string; x: number; y: number; side: PinSide; phoneSide?: PinSide }>
 }
 
-/** The south coast: West Sussex, and everything else within ${SOUTH_COAST.radius.miles} miles of Bognor Regis as one covered shape. */
+/** The south coast at a closer scale: West Sussex, Surrey and Hampshire, with London along the top edge. */
 export const SOUTH_COAST_MAP: AreaMapShapes = ${JSON.stringify(
   {
     viewBox: { width: WIDTH, height: southCoast.height },
     regionPaths: southCoast.covered,
     contextPaths: southCoast.context,
-    coveredPath: southCoast.radius,
+    coveredPath: southCoast.unlinked,
     regionLabels: southCoast.labels,
     minorLabels: southCoast.minorLabels,
     cityPins: southCoast.pins,

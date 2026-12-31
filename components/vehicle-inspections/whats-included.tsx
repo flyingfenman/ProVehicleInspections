@@ -44,8 +44,8 @@ function List({ items, icon: Icon, iconClassName }: { items: Item[]; icon: Lucid
 }
 
 // `place` names the area on an area page in place of the general list of regions. `within24` and `ev` are for the
-// pages of an area a local inspector covers: the report is promised within 24 hours there, and the battery report
-// is left off until he offers it.
+// south coast pages: the report is promised within 24 hours there, and the battery report is left off until it is
+// offered there.
 export function WhatsIncluded({ place, within24 = false, ev = true }: { place?: string; within24?: boolean; ev?: boolean } = {}) {
   const inBoth = IN_BOTH.map((item) => {
     if (place && item.label === "We come to the car") return { ...item, note: `At the dealer, the seller's home or yours, anywhere in ${place}` }

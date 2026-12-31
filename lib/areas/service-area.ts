@@ -2,18 +2,18 @@ import { INSPECTORS } from "./inspectors"
 
 // The service area in words, written once so every page, the schema and llms.txt say the same thing.
 
-// The counties and cities Henry covers himself.
+// The original counties and cities, from London up through East Anglia and the Midlands.
 const HENRY = {
   long: "Greater London, Essex, Hertfordshire, Bedfordshire, Cambridgeshire, Suffolk, Norfolk, Northamptonshire, Leicestershire, Rutland, Nottinghamshire, South Lincolnshire, the West Midlands and Warwickshire",
   short: "London, Essex, Hertfordshire, East Anglia and the Midlands",
   cities: "London, Luton, Cambridge, Peterborough, Leicester, Nottingham, Birmingham, Coventry, Northampton, Norwich and Ipswich",
 }
 
-// The south coast, covered from Bognor Regis by a local inspector (./inspectors.ts): West Sussex and whatever of the
-// counties round it falls inside 40 miles of Bognor Regis. The words give the places, never the miles.
+// The south coast (./inspectors.ts), by county borders: all of West Sussex, Surrey and Hampshire, with Brighton and
+// Hove and the Lewes district of East Sussex.
 const SOUTH_COAST = {
-  long: "West Sussex and the parts of Hampshire, Surrey and East Sussex around it",
-  short: "West Sussex",
+  long: "West Sussex, Surrey, Hampshire and Brighton",
+  short: "the south coast",
   cities: "Bognor Regis, Chichester, Worthing, Brighton, Portsmouth, Southampton, Winchester, Guildford, Crawley and Horsham",
 }
 
@@ -23,8 +23,8 @@ const everywhere = {
   cities: `${HENRY.cities.replace(" and Ipswich", ", Ipswich")}, ${SOUTH_COAST.cities}`,
 }
 
-// The EV battery check is only offered where the inspector's kit runs the test, so it has its own wording until the
-// south coast inspector offers it (evBattery in ./inspectors.ts).
+// The EV battery check is only offered where the kit runs the test, so it has its own wording until it is offered
+// on the south coast (evBattery in ./inspectors.ts).
 const evEverywhere = INSPECTORS["south-coast"].evBattery
 
 export const SERVICE_AREA = {

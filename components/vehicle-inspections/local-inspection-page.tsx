@@ -57,10 +57,10 @@ function areaFaqs(name: string) {
   ]
 }
 
-// The answers for an area a local inspector covers (lib/areas/inspectors.ts). Still Henry talking, because he takes
-// the booking, writes the report and goes through it with the buyer, but nothing here says he will be at the car.
-// What is said about the inspector is only what he has told Henry in writing: a qualified mobile mechanic with public
-// liability insurance. Do not copy Henry's own qualifications or insurance across to him.
+// The answers for the south coast areas (lib/areas/inspectors.ts). Henry, 31 December 2026: these pages read the
+// same as the others and keep him as the voice, but they never say who is at the car. So "we" does the inspecting
+// here, nothing says it is Henry alone and nothing mentions anyone else. The answer about his own qualifications and
+// road test insurance is left out, because it describes the person driving the car.
 function inspectorAreaFaqs(name: string, inspector: LocalInspector) {
   return [
     {
@@ -70,28 +70,24 @@ function inspectorAreaFaqs(name: string, inspector: LocalInspector) {
         : `No. It's the same price anywhere in ${name}: £249.99 for a Standard inspection and £299.99 for Premium. No mileage or call-out charge.`,
     },
     {
-      question: `Who inspects the car in ${name}?`,
-      answer: `My south coast inspector, a qualified mobile mechanic based in ${inspector.base} who carries public liability insurance. He works through my checklist at the car and photographs every point in our inspection app. I'm Henry, I own Pro Vehicle Inspections, and I write your report and go through it with you.`,
-    },
-    {
       question: "Can you inspect a car at a dealer?",
       answer:
-        "Yes. Tell the dealer an independent inspector is coming and I'll sort the time out with them. The car is inspected on their site and road tested where they allow it.",
+        "Yes. Tell the dealer an independent inspector is coming and I'll sort the time out with them. We inspect it on their site and road test it where they allow it.",
     },
     {
       question: "What about a private seller's driveway?",
       answer:
-        "Yes. Ask the seller to have the keys, the V5C and any service history ready, and somewhere level to park. If you give me their number I can arrange it with them myself.",
+        "Yes, we do plenty of those. Ask the seller to have the keys, the V5C and any service history ready, and somewhere level to park. If you give me their number I can arrange it with them myself.",
     },
     {
       question: "Do I need to be there?",
       answer:
-        "No. Most people aren't. The car is inspected with the seller or dealer, I send you the video, photos and report within 24 hours, and then we go through it together.",
+        "No. Most people aren't. We inspect the car with the seller or dealer, send you the video, photos and report within 24 hours, and then we go through it together.",
     },
     {
       question: "Will you tell me whether to buy it?",
       answer:
-        "I'll tell you what was found, what matters, what doesn't, and roughly what it'll cost to put right. The decision is yours, but you'll get my honest view. We get nothing from the sale either way.",
+        "I'll tell you what we found, what matters, what doesn't, and roughly what it'll cost to put right. The decision is yours, but you'll get my honest view. I get nothing from the sale either way.",
     },
   ]
 }
@@ -102,8 +98,8 @@ function formatUpdated(iso: string) {
 
 export function LocalInspectionPage({ area }: { area: Area }) {
   const url = `${SITE_URL}${areaPath(area)}`
-  // Set where a local inspector attends the car instead of Henry: the wording below changes so it never says Henry
-  // will be at the car, the report is promised within 24 hours, and the EV battery check shows only if he offers it.
+  // Set for the south coast areas: the wording is the same as every other area page except that it never says who is
+  // at the car, the report is promised within 24 hours, and the EV battery check shows only if it is offered there.
   const inspector = inspectorFor(area)
   const ev = inspector ? inspector.evBattery : true
   const faqs = inspector ? inspectorAreaFaqs(area.name, inspector) : areaFaqs(area.name)
@@ -156,7 +152,7 @@ export function LocalInspectionPage({ area }: { area: Area }) {
             <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{area.h1}</h1>
             <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
               {inspector
-                ? `Buying a used car in ${area.name}? We come to the car, go over it properly and tell you straight what we find, before you hand any money over.`
+                ? `Buying a used car in ${area.name}? We'll come to the car, go over it properly and tell you straight what we find, before you hand any money over.`
                 : `Buying a used car in ${area.name}? I'll come to the car, go over it properly and tell you straight what I find, before you hand any money over.`}
             </p>
 
@@ -200,15 +196,15 @@ export function LocalInspectionPage({ area }: { area: Area }) {
               </div>
               {inspector ? (
                 <>
-                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. A local mechanic inspects the car and I write your report.</h2>
+                  <h2 className="mt-4 text-3xl font-bold sm:text-4xl">I&apos;m Henry. We check the car properly before you buy it.</h2>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    I run {BRAND}. Cars in {area.name} are inspected by my south coast inspector, a qualified mobile mechanic based {area.name === inspector.base ? "here in the town" : `in ${inspector.base}`}. He comes to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and checks it properly before you pay for it.
+                    We inspect used cars for people buying in {area.name}. We come to the car, whether it&apos;s on a dealer&apos;s forecourt or on someone&apos;s driveway, and check it properly before you pay for it.
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    He scans every module with Autel diagnostic equipment, goes over the body, tyres and interior, and takes the car for a road test. He works through my checklist point by point and photographs each one in our inspection app, so nothing gets missed.
+                    We scan every module with a diagnostic tablet, go over the body, tyres and interior, and take it for a road test. You get a video review of the car, plus photos and a written report, within 24 hours. Then we go through it together.
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    I write your report from his photos, scan results and notes, and you have it within 24 hours with the video and photos. Then I go through it with you myself. Neither of us works for the seller and we get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
+                    I don&apos;t work for the seller and I get nothing from the sale. If the car is good, I&apos;ll say so. If it isn&apos;t, I&apos;ll tell you that too, and roughly what it&apos;ll cost to put right.
                   </p>
                 </>
               ) : (
@@ -361,8 +357,8 @@ export function LocalInspectionPage({ area }: { area: Area }) {
                 ...(inspector
                   ? [
                       ["2", "We come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],
-                      ["3", "The car is inspected and driven", "The physical checks, the diagnostic scan, the history check and a road test, with every point photographed at the car."],
-                      ["4", "Understand before you decide", "You get the video, photos and report within 24 hours, and I go through what was found so you can decide."],
+                      ["3", "We inspect it and drive it", "The physical checks, the diagnostic scan, the history check and a road test, with every point photographed at the car."],
+                      ["4", "Understand before you decide", "You get the video, photos and report within 24 hours, and we go through what we found so you can decide."],
                     ]
                   : [
                       ["2", "I come to the car", `At the dealer or the seller's house, anywhere in ${area.name}, for the same price.`],

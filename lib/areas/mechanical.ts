@@ -46,7 +46,7 @@ export function mechanicalAreaTitle(area: Area) {
 
 /** Meta description, under 160 characters for every area. */
 export function mechanicalAreaDescription(area: Area) {
-  // Where a local inspector attends the car, the description must not say Henry comes.
+  // The south coast pages never say who is at the car.
   if (area.inspector) return `Fault after garage work or a dealer sale in ${inPlace(area)}? We come to the car: diagnostics, live data and a written report. £499.99, no mileage charge.`
   return `Fault after garage work or a dealer sale in ${inPlace(area)}? Henry comes to the car: diagnostics, live data and a written report. £499.99, no mileage charge.`
 }
